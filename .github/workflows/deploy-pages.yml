@@ -39,7 +39,7 @@ jobs:
       - name: Prepare static site directory
         run: |
           mkdir -p _site/public _site/src
-          cp index.html sessoes.html npcs.html anotacoes.html lore.html 404.html favicon.ico .nojekyll _site/
+          cp index.html sessoes.html npcs.html anotacoes.html lore.html 404.html favicon.ico asdas.png .nojekyll _site/
           cp -r public/* _site/public/
           cp -r src/assets _site/src/
 

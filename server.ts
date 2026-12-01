@@ -188,6 +188,10 @@ app.get('/favicon.ico', (_req, res) => {
   res.sendFile(path.join(__dirname, 'favicon.ico'));
 });
 
+app.get('/asdas.png', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'asdas.png'));
+});
+
 app.get(['/lore', '/lore.html'], (_req, res) => {
   res.sendFile(lorePath);
 });
