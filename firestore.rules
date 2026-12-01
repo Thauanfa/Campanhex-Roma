@@ -1,0 +1,128 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidNpcComment(data, npcId) {
+      return data.keys().hasAll([
+          'npcId',
+          'content',
+          'updatedByName',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'npcId',
+          'content',
+          'updatedByName',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.npcId is string
+        && data.npcId == npcId
+        && isValidId(data.npcId)
+        && data.content is string
+        && data.content.size() <= 8000
+        && data.updatedByName is string
+        && data.updatedByName.size() >= 1
+        && data.updatedByName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlayerNote(data, noteId) {
+      return data.keys().hasAll([
+          'noteId',
+          'characterName',
+          'contentHtml',
+          'updatedByName',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'noteId',
+          'characterName',
+          'contentHtml',
+          'updatedByName',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.noteId is string
+        && data.noteId == noteId
+        && isValidId(data.noteId)
+        && data.characterName is string
+        && data.characterName.size() >= 1
+        && data.characterName.size() <= 120
+        && data.contentHtml is string
+        && data.contentHtml.size() <= 24000
+        && data.updatedByName is string
+        && data.updatedByName.size() >= 1
+        && data.updatedByName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /npcComments/{npcId} {
+      allow get: if isValidId(npcId);
+      allow list: if true;
+
+      allow create: if isValidId(npcId)
+        && isValidNpcComment(incoming(), npcId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(npcId)
+        && isValidNpcComment(incoming(), npcId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'content',
+          'updatedByName',
+          'updatedAt'
+        ])
+        && incoming().npcId == existing().npcId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    match /playerNotes/{noteId} {
+      allow get: if isValidId(noteId);
+      allow list: if true;
+
+      allow create: if isValidId(noteId)
+        && isValidPlayerNote(incoming(), noteId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(noteId)
+        && isValidPlayerNote(incoming(), noteId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'characterName',
+          'contentHtml',
+          'updatedByName',
+          'updatedAt'
+        ])
+        && incoming().noteId == existing().noteId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "NpcComment": {
+      "title": "NpcComment",
+      "description": "Shared public campaign notes and player comments attached to a specific NPC profile.",
+      "type": "object",
+      "properties": {
+        "npcId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Slug identifier of the NPC matching the path document ID."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 8000,
+          "description": "Plain-text comments written by campaign visitors about the NPC."
+        },
+        "updatedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display label of the contributor who made the last edit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the comment record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest edit."
+        }
+      },
+      "required": [
+        "npcId",
+        "content",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlayerNote": {
+      "title": "PlayerNote",
+      "description": "Rich-text campaign notes for a player character (Ulrich Baltazar or Aurelia Pazzi).",
+      "type": "object",
+      "properties": {
+        "noteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Slug identifier of the character matching the path document ID."
+        },
+        "characterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the player character."
+        },
+        "contentHtml": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24000,
+          "description": "Sanitized HTML notes supporting headings, bold, italic, underline, and lists."
+        },
+        "updatedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display label of the contributor who made the last edit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the note record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest edit."
+        }
+      },
+      "required": [
+        "noteId",
+        "characterName",
+        "contentHtml",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/npcComments/{npcId}": {
+      "schema": {
+        "$ref": "#/entities/NpcComment"
+      },
+      "description": "Per-NPC shared comment document keyed by validated NPC slug, publicly readable and editable without authentication."
+    },
+    "/playerNotes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerNote"
+      },
+      "description": "Per-player character campaign notes document keyed by validated character slug, publicly readable and editable without authentication."
+    }
+  }
+}

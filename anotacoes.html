@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anotações · Campanhex</title>
+    <meta
+      name="description"
+      content="Pergaminhos de anotações dos jogadores da campanha de TTRPG Campanhex."
+    />
+    <meta property="og:title" content="Anotações · Campanhex" />
+    <meta
+      property="og:description"
+      content="Pergaminhos de anotações dos jogadores da campanha de TTRPG Campanhex."
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('campanhex-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body class="relative min-h-dvh flex flex-col bg-[#EDEAE4] dark:bg-[#120F0E] text-[#242021] dark:text-[#F4EFE6] selection:bg-[#8E2E33] selection:text-[#F5F3EF] transition-colors duration-200 overflow-x-hidden">
+    <!-- Camadas de brilho vermelho e estrelado sutil acompanhando o cursor -->
+    <div id="cursor-aura-outer" class="cursor-aura-outer" aria-hidden="true"></div>
+    <div id="cursor-aura-inner" class="cursor-aura-inner" aria-hidden="true"></div>
+    <canvas
+      id="cursor-stardust"
+      class="fixed inset-0 pointer-events-none z-0"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- Mesmo Header alinhado e fluido com "Anotações" ativo -->
+    <header class="sticky top-0 z-40 bg-[#F5F3EF]/85 dark:bg-[#171312]/80 backdrop-blur-md border-b border-[#D5CFC7]/85 dark:border-[#3A2322]/85 transition-colors duration-200">
+      <div class="max-w-[1200px] mx-auto px-3 min-[380px]:px-4 sm:px-6 lg:px-8 h-16 flex sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 min-[380px]:gap-3 sm:gap-6">
+        <a
+          href="/"
+          class="justify-self-start font-display text-sm min-[400px]:text-base sm:text-xl font-bold tracking-[0.04em] sm:tracking-[0.1em] text-[#242021] dark:text-[#F4EFE6] hover:text-[#8E2E33] dark:hover:text-[#E2746D] transition-colors whitespace-nowrap shrink-0"
+        >
+          Campanhex
+        </a>
+
+        <nav aria-label="Navegação principal" class="justify-self-center flex items-center gap-2 min-[420px]:gap-3.5 sm:gap-6 md:gap-8 lg:gap-10 text-[11px] min-[400px]:text-xs sm:text-sm font-medium text-[#5E5758] dark:text-[#C5BBB3]">
+          <a
+            href="/sessoes"
+            class="nav-link-underline py-2 hover:text-[#8E2E33] dark:hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+          >
+            Sessões
+          </a>
+          <a
+            href="/npcs"
+            class="nav-link-underline py-2 hover:text-[#8E2E33] dark:hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+          >
+            NPCs
+          </a>
+          <a
+            href="/anotacoes"
+            aria-current="page"
+            class="nav-link-underline py-2 text-[#242021] dark:text-[#F4EFE6] hover:text-[#8E2E33] dark:hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+          >
+            Anotações
+          </a>
+          <a
+            href="/lore"
+            class="nav-link-underline py-2 hover:text-[#8E2E33] dark:hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+          >
+            Lore
+          </a>
+        </nav>
+
+        <div class="justify-self-end flex items-center shrink-0">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-pressed="true"
+            aria-label="Ativar modo claro"
+            class="inline-flex items-center justify-center gap-2 w-9 sm:w-[138px] h-9 px-0 sm:px-3.5 text-xs font-semibold text-[#242021] dark:text-[#F4EFE6] bg-[#EAE6DF]/90 dark:bg-[#221A19]/90 hover:border-[#8E2E33] dark:hover:border-[#C24542] hover:text-[#8E2E33] dark:hover:text-[#FFFFFF] border border-[#C9C1B6] dark:border-[#4A302E] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
+          >
+            <svg
+              data-icon-moon
+              class="hidden w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              data-icon-sun
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <span data-theme-label class="hidden sm:inline">Modo claro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 flex flex-col justify-center py-8 sm:py-12 lg:py-14">
+      <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        <div class="space-y-1.5 sm:space-y-2 text-center">
+          <p class="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#8E2E33] dark:text-[#D95B54]">
+            Cadernos dos Jogadores
+          </p>
+          <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[0.04em] text-[#242021] dark:text-[#F4EFE6]">
+            Anotações
+          </h1>
+        </div>
+
+        <!-- Dois pergaminhos maiores e centralizados: Ulrich Baltazar e Aurelia Pazzi -->
+        <section aria-label="Pergaminhos de anotações dos personagens" class="w-full">
+          <div
+            id="notes-grid"
+            class="max-w-[780px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-9"
+          >
+            <!-- Populado por /public/anotacoes.js -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Janela modal em estética de pergaminho com editor rico (H1-H3, negrito, itálico, sublinhado, listas) -->
+    <dialog
+      id="note-modal"
+      class="session-dialog m-auto w-[min(94vw,920px)] h-[min(88dvh,640px)] p-0 text-[#2A211B] dark:text-[#F4EDE2]"
+      aria-labelledby="note-modal-title"
+    >
+      <div id="note-modal-shell" class="h-full flex flex-col">
+        <div class="parchment-modal-rod shrink-0" aria-hidden="true"></div>
+
+        <div class="parchment-modal-sheet flex-1 min-h-0 flex flex-col px-4 min-[380px]:px-6 sm:px-10 py-4 sm:py-7">
+          <div class="flex items-start justify-between gap-4 pb-3 sm:pb-4 border-b border-[#C7B494] dark:border-[#4E362F] shrink-0">
+            <div class="space-y-1 min-w-0">
+              <p
+                id="note-modal-subtitle"
+                class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-[#755844] dark:text-[#BA9B8E]"
+              >
+                Caderno de Campanha
+              </p>
+              <h2
+                id="note-modal-title"
+                class="font-display text-xl min-[380px]:text-2xl sm:text-3xl font-bold tracking-[0.04em] text-[#2A211B] dark:text-[#F4EDE2]"
+              ></h2>
+            </div>
+
+            <button
+              id="note-modal-close-x"
+              type="button"
+              aria-label="Fechar janela"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-md text-[#5C4938] dark:text-[#C5BBB3] hover:text-[#8E2E33] dark:hover:text-[#F4EDE2] hover:bg-[#E7DAC0] dark:hover:bg-[#312320] border border-transparent hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors shrink-0 cursor-pointer touch-manipulation"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Área de texto do pergaminho com lápis para edição e scroll minimalista -->
+          <div class="relative flex-1 min-h-0 mt-4 sm:mt-5 flex flex-col rounded-md border border-[#C7B494]/85 dark:border-[#4E362F] bg-[#FAF4E6]/55 dark:bg-[#191311]/60">
+            <button
+              id="note-edit-btn"
+              type="button"
+              aria-label="Editar anotações"
+              title="Editar anotações"
+              class="absolute top-3 right-3 z-10 inline-flex items-center justify-center w-8 h-8 rounded-md text-[#5C4938] dark:text-[#C5BBB3] hover:text-[#8E2E33] dark:hover:text-[#F4EDE2] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] border border-transparent hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 20h9" />
+                <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+              </svg>
+            </button>
+
+            <!-- Visualização das anotações -->
+            <div
+              id="note-view"
+              tabindex="0"
+              aria-label="Texto das anotações"
+              class="session-scroll-area flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 pr-12"
+            >
+              <div id="note-rich-view" class="rich-note-content"></div>
+              <p
+                id="note-empty-state"
+                class="hidden text-sm sm:text-[15px] italic text-[#756455] dark:text-[#9D8E85]"
+              >
+                Nenhuma anotação registrada neste pergaminho. Clique no lápis para começar a escrever.
+              </p>
+            </div>
+
+            <!-- Editor rico simples -->
+            <div
+              id="note-editor"
+              class="hidden flex-1 min-h-0 flex-col p-3 sm:p-4 gap-3"
+            >
+              <div
+                id="note-toolbar"
+                role="toolbar"
+                aria-label="Formatação do texto"
+                class="flex flex-wrap items-center gap-1 sm:gap-1.5 pb-2.5 border-b border-[#C7B494]/70 dark:border-[#4E362F] shrink-0"
+              >
+                <button
+                  type="button"
+                  data-format-block="H1"
+                  aria-label="Título 1"
+                  title="Header 1"
+                  class="note-toolbar-btn inline-flex items-center justify-center h-8 px-2.5 rounded border border-transparent text-xs font-display font-bold text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  H1
+                </button>
+                <button
+                  type="button"
+                  data-format-block="H2"
+                  aria-label="Título 2"
+                  title="Header 2"
+                  class="note-toolbar-btn inline-flex items-center justify-center h-8 px-2.5 rounded border border-transparent text-xs font-display font-bold text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  H2
+                </button>
+                <button
+                  type="button"
+                  data-format-block="H3"
+                  aria-label="Título 3"
+                  title="Header 3"
+                  class="note-toolbar-btn inline-flex items-center justify-center h-8 px-2.5 rounded border border-transparent text-xs font-display font-bold text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  H3
+                </button>
+                <button
+                  type="button"
+                  data-format-block="P"
+                  aria-label="Texto normal"
+                  title="Parágrafo normal"
+                  class="note-toolbar-btn inline-flex items-center justify-center h-8 px-2.5 rounded border border-transparent text-xs font-medium text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  Normal
+                </button>
+
+                <span class="w-px h-5 bg-[#C7B494] dark:bg-[#4E362F] mx-1" aria-hidden="true"></span>
+
+                <button
+                  type="button"
+                  data-command="bold"
+                  aria-label="Negrito"
+                  title="Negrito (Ctrl+B)"
+                  class="note-toolbar-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-xs font-bold text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  B
+                </button>
+                <button
+                  type="button"
+                  data-command="italic"
+                  aria-label="Itálico"
+                  title="Itálico (Ctrl+I)"
+                  class="note-toolbar-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-xs italic font-serif font-semibold text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  I
+                </button>
+                <button
+                  type="button"
+                  data-command="underline"
+                  aria-label="Sublinhado"
+                  title="Sublinhado (Ctrl+U)"
+                  class="note-toolbar-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-xs underline underline-offset-2 font-semibold text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  U
+                </button>
+                <button
+                  type="button"
+                  data-command="strikeThrough"
+                  aria-label="Tachado"
+                  title="Tachado"
+                  class="note-toolbar-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-xs line-through font-semibold text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  S
+                </button>
+
+                <span class="w-px h-5 bg-[#C7B494] dark:bg-[#4E362F] mx-1" aria-hidden="true"></span>
+
+                <button
+                  type="button"
+                  data-command="insertUnorderedList"
+                  aria-label="Lista com marcadores"
+                  title="Lista com marcadores"
+                  class="note-toolbar-btn inline-flex items-center justify-center h-8 px-2.5 rounded border border-transparent text-xs font-medium text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  • Lista
+                </button>
+                <button
+                  type="button"
+                  data-command="insertOrderedList"
+                  aria-label="Lista numerada"
+                  title="Lista numerada"
+                  class="note-toolbar-btn inline-flex items-center justify-center h-8 px-2.5 rounded border border-transparent text-xs font-medium text-[#4A3B30] dark:text-[#D5C9BE] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  1. Lista
+                </button>
+                <button
+                  type="button"
+                  data-command="removeFormat"
+                  aria-label="Limpar formatação"
+                  title="Limpar formatação"
+                  class="note-toolbar-btn inline-flex items-center justify-center h-8 px-2.5 rounded border border-transparent text-xs font-medium text-[#6B5442] dark:text-[#BAABA3] hover:bg-[#E7DAC0] dark:hover:bg-[#2F221F] hover:border-[#C3AD89] dark:hover:border-[#593D35] transition-colors cursor-pointer touch-manipulation"
+                >
+                  Limpar
+                </button>
+              </div>
+
+              <div
+                id="note-rich-editor"
+                contenteditable="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-label="Editor de anotações"
+                class="session-scroll-area rich-note-content flex-1 min-h-0 overflow-y-auto rounded border border-[#C7B494] dark:border-[#4E362F] bg-[#FCF7EC] dark:bg-[#140F0E] p-3.5 sm:p-4"
+              ></div>
+
+              <div class="flex items-center justify-end gap-2 shrink-0">
+                <button
+                  id="note-cancel-btn"
+                  type="button"
+                  class="px-3.5 py-1.5 text-xs font-medium rounded border border-[#C3AD89] dark:border-[#4E362F] text-[#5C4938] dark:text-[#C5BBB3] hover:text-[#2A211B] dark:hover:text-[#F4EDE2] transition-colors cursor-pointer touch-manipulation"
+                >
+                  Cancelar
+                </button>
+                <button
+                  id="note-save-btn"
+                  type="button"
+                  class="px-4 py-1.5 text-xs font-semibold rounded bg-[#8E2E33] hover:bg-[#742226] dark:bg-[#9E2B2E] dark:hover:bg-[#B8322C] text-[#FCFBF8] transition-colors cursor-pointer touch-manipulation disabled:opacity-50"
+                >
+                  Salvar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="parchment-modal-rod shrink-0" aria-hidden="true"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/public/app.js"></script>
+    <script type="module" src="/public/anotacoes.js"></script>
+  </body>
+</html>

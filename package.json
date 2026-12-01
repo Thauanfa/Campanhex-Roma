@@ -1,0 +1,28 @@
+{
+  "name": "campanhex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i src/styles.css -o public/styles.css && npx esbuild src/firebaseComments.ts src/firebaseNotes.ts --bundle --format=esm --outdir=public && tsx server.ts",
+    "start": "tsx server.ts",
+    "build": "npx @tailwindcss/cli -i src/styles.css -o public/styles.css --minify && npx esbuild src/firebaseComments.ts src/firebaseNotes.ts --bundle --format=esm --minify --outdir=public && tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/appInfo.test.ts src/campaignData.test.ts src/theme.test.ts src/cursorGlow.test.ts src/stardust.test.ts src/sessionsData.test.ts src/npcsData.test.ts src/npcCommentsData.test.ts src/playerNotesData.test.ts"
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "express": "^5.3.0",
+    "firebase": "^13.4.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
