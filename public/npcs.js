@@ -2,17 +2,25 @@
 // Qualquer novo personagem adicionado lá será renderizado automaticamente em linhas de 2 a 5 cards.
 
 import {
+  NPCS_LIST,
+  normalizeNpcEntries,
+  resolveStaticAssetUrl,
+} from './campaignStaticData.js';
+import {
   saveNpcCommentToFirestore,
   subscribeNpcComment,
-} from '/public/firebaseComments.js';
+} from './firebaseComments.js';
 
-let npcProfiles = [];
+let npcProfiles = normalizeNpcEntries(NPCS_LIST).map((npc) => ({
+  ...npc,
+  image: resolveStaticAssetUrl(npc.image),
+  comment: '',
+}));
 let activeNpcIndex = -1;
 let isRelationshipPinned = false;
 let isDescOpen = true;
 let isCommentsOpen = true;
 let isEditingComment = false;
-let hasFirestoreSnapshotForActiveNpc = false;
 let unsubscribeFirestoreComment = null;
 
 function escapeHtml(text) {
@@ -134,6 +142,18 @@ function renderCommentText(content) {
   }
 }
 
+function setCommentError(message) {
+  const errorEl = document.getElementById('npc-comments-error');
+  if (!errorEl) return;
+  if (message) {
+    errorEl.textContent = message;
+    errorEl.classList.remove('hidden');
+  } else {
+    errorEl.textContent = '';
+    errorEl.classList.add('hidden');
+  }
+}
+
 function setCommentEditMode(editing) {
   const viewEl = document.getElementById('npc-comments-view');
   const editorEl = document.getElementById('npc-comments-editor');
@@ -142,6 +162,7 @@ function setCommentEditMode(editing) {
   if (!viewEl || !editorEl || !editBtn || !textarea) return;
 
   isEditingComment = editing;
+  setCommentError('');
 
   if (editing && !isCommentsOpen) {
     isCommentsOpen = true;
@@ -172,17 +193,15 @@ function clearFirestoreListener() {
 
 function attachFirestoreListener(npcId) {
   clearFirestoreListener();
-  hasFirestoreSnapshotForActiveNpc = false;
   if (!npcId) return;
 
   unsubscribeFirestoreComment = subscribeNpcComment(
     npcId,
     (remote) => {
       const targetNpc = npcProfiles.find((item) => item.id === npcId);
-      if (!targetNpc || !remote) return;
+      if (!targetNpc) return;
 
-      hasFirestoreSnapshotForActiveNpc = true;
-      targetNpc.comment = remote.content || '';
+      targetNpc.comment = remote?.content || '';
       const activeNpc = npcProfiles[activeNpcIndex];
       if (activeNpc && activeNpc.id === npcId && !isEditingComment) {
         renderCommentText(targetNpc.comment);
@@ -278,26 +297,6 @@ function updateNpcModalNavButtons() {
   }
 }
 
-async function refreshServerCommentForNpc(npcId) {
-  try {
-    const response = await fetch(`/api/npcs/${encodeURIComponent(npcId)}/comments`);
-    if (!response.ok) return;
-    const record = await response.json();
-    const target = npcProfiles.find((item) => item.id === npcId);
-    if (!target || typeof record.content !== 'string') return;
-
-    if (!hasFirestoreSnapshotForActiveNpc) {
-      target.comment = record.content;
-      const current = npcProfiles[activeNpcIndex];
-      if (current && current.id === npcId && !isEditingComment) {
-        renderCommentText(record.content);
-      }
-    }
-  } catch {
-    // Mantém o conteúdo já carregado em memória.
-  }
-}
-
 function populateNpcModal(index, options = {}) {
   const npc = npcProfiles[index];
   const imgEl = document.getElementById('npc-modal-image');
@@ -363,7 +362,6 @@ function populateNpcModal(index, options = {}) {
   renderCommentText(npc.comment || '');
   updateNpcModalNavButtons();
 
-  void refreshServerCommentForNpc(npc.id);
   attachFirestoreListener(npc.id);
 }
 
@@ -391,42 +389,22 @@ async function saveCurrentComment() {
   if (!npc || !textarea || !saveBtn) return;
 
   const content = textarea.value.slice(0, 8000);
+  setCommentError('');
   saveBtn.disabled = true;
+  saveBtn.textContent = 'Salvando...';
 
   try {
-    const [firestoreResult, serverResult] = await Promise.allSettled([
-      saveNpcCommentToFirestore(npc.id, content),
-      fetch(`/api/npcs/${encodeURIComponent(npc.id)}/comments`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content }),
-      }),
-    ]);
-
-    let nextContent = content;
-    if (
-      firestoreResult.status === 'fulfilled' &&
-      typeof firestoreResult.value?.content === 'string'
-    ) {
-      nextContent = firestoreResult.value.content;
-    } else if (
-      serverResult.status === 'fulfilled' &&
-      serverResult.value.ok
-    ) {
-      const saved = await serverResult.value.json();
-      if (typeof saved.content === 'string') {
-        nextContent = saved.content;
-      }
-    }
-
-    npc.comment = nextContent;
+    const saved = await saveNpcCommentToFirestore(npc.id, content);
+    npc.comment = typeof saved?.content === 'string' ? saved.content : content;
     renderCommentText(npc.comment);
     setCommentEditMode(false);
   } catch {
-    renderCommentText(npc.comment || content);
-    setCommentEditMode(false);
+    setCommentError(
+      'Não foi possível salvar no Firestore. Verifique sua conexão e tente novamente.',
+    );
   } finally {
     saveBtn.disabled = false;
+    saveBtn.textContent = 'Salvar';
   }
 }
 
@@ -550,21 +528,9 @@ function setupNpcDialog() {
   }
 }
 
-async function initNpcsPage() {
+function initNpcsPage() {
   setupNpcDialog();
-
-  try {
-    const response = await fetch('/api/npcs');
-    if (response.ok) {
-      const payload = await response.json();
-      if (Array.isArray(payload.npcs)) {
-        npcProfiles = payload.npcs;
-        renderNpcCards();
-      }
-    }
-  } catch {
-    // Mantém a interface estável caso a rede falhe momentaneamente.
-  }
+  renderNpcCards();
 }
 
 initNpcsPage();

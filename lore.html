@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lore · Campanhex</title>
+    <meta
+      name="description"
+      content="Códices e registros históricos da campanha de TTRPG Campanhex."
+    />
+    <meta property="og:title" content="Lore · Campanhex" />
+    <meta
+      property="og:description"
+      content="Códices e registros históricos da campanha de TTRPG Campanhex."
+    />
+    <link rel="icon" href="./favicon.ico" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('campanhex-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./public/styles.css" />
+  </head>
+  <body class="relative min-h-dvh flex flex-col bg-[#EDEAE4] dark:bg-[#120F0E] text-[#242021] dark:text-[#F4EFE6] selection:bg-[#8E2E33] selection:text-[#F5F3EF] transition-colors duration-200 overflow-x-hidden">
+    <div id="cursor-aura-outer" class="cursor-aura-outer" aria-hidden="true"></div>
+    <div id="cursor-aura-inner" class="cursor-aura-inner" aria-hidden="true"></div>
+    <canvas
+      id="cursor-stardust"
+      class="fixed inset-0 pointer-events-none z-0"
+      aria-hidden="true"
+    ></canvas>
+
+    <header class="sticky top-0 z-40 bg-[#F5F3EF]/85 dark:bg-[#171312]/80 backdrop-blur-md border-b border-[#D5CFC7]/85 dark:border-[#3A2322]/85 transition-colors duration-200">
+      <div class="max-w-[1200px] mx-auto px-3 min-[380px]:px-4 sm:px-6 lg:px-8 h-16 flex sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 min-[380px]:gap-3 sm:gap-6">
+        <a
+          href="./"
+          class="justify-self-start font-display text-sm min-[400px]:text-base sm:text-xl font-bold tracking-[0.04em] sm:tracking-[0.1em] text-[#242021] dark:text-[#F4EFE6] hover:text-[#8E2E33] dark:hover:text-[#E2746D] transition-colors whitespace-nowrap shrink-0"
+        >
+          Campanhex
+        </a>
+
+        <nav aria-label="Navegação principal" class="justify-self-center flex items-center gap-2 min-[420px]:gap-3.5 sm:gap-6 md:gap-8 lg:gap-10 text-[11px] min-[400px]:text-xs sm:text-sm font-medium text-[#5E5758] dark:text-[#C5BBB3]">
+          <a
+            href="./sessoes.html"
+            class="nav-link-underline py-2 hover:text-[#8E2E33] dark:hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+          >
+            Sessões
+          </a>
+          <a
+            href="./npcs.html"
+            class="nav-link-underline py-2 hover:text-[#8E2E33] dark:hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+          >
+            NPCs
+          </a>
+          <a
+            href="./anotacoes.html"
+            class="nav-link-underline py-2 hover:text-[#8E2E33] dark:hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+          >
+            Anotações
+          </a>
+          <a
+            href="./lore.html"
+            aria-current="page"
+            class="nav-link-underline py-2 text-[#242021] dark:text-[#F4EFE6] hover:text-[#8E2E33] dark:hover:text-[#F4EFE6] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+          >
+            Lore
+          </a>
+        </nav>
+
+        <div class="justify-self-end flex items-center shrink-0">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-pressed="true"
+            aria-label="Ativar modo claro"
+            class="inline-flex items-center justify-center gap-2 w-9 sm:w-[138px] h-9 px-0 sm:px-3.5 text-xs font-semibold text-[#242021] dark:text-[#F4EFE6] bg-[#EAE6DF]/90 dark:bg-[#221A19]/90 hover:border-[#8E2E33] dark:hover:border-[#C24542] hover:text-[#8E2E33] dark:hover:text-[#FFFFFF] border border-[#C9C1B6] dark:border-[#4A302E] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
+          >
+            <svg
+              data-icon-moon
+              class="hidden w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              data-icon-sun
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <span data-theme-label class="hidden sm:inline">Modo claro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
+      <section class="max-w-md w-full bg-[#F5F3EF]/90 dark:bg-[#1A1414]/85 backdrop-blur-md border border-[#D5CFC7] dark:border-[#3A2322] rounded-lg p-6 sm:p-8 text-center space-y-4">
+        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#8E2E33] dark:text-[#D95B54]">
+          Arquivos de Roma
+        </p>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold">Lore</h1>
+        <p class="text-sm text-[#5E5758] dark:text-[#C5BBB3]">
+          Página dedicada em preparação.
+        </p>
+        <a
+          href="./"
+          class="inline-block px-5 py-2.5 text-xs font-semibold text-[#FCFBF8] bg-[#8B1E1E] rounded-md hover:bg-[#6E1616] transition-colors touch-manipulation"
+        >
+          Voltar à página inicial
+        </a>
+      </section>
+    </main>
+
+    <script type="module" src="./public/app.js"></script>
+  </body>
+</html>

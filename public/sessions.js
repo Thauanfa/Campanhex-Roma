@@ -1,30 +1,9 @@
 // Fonte única dos pergaminhos: edite `SESSION_DAYS` em `src/sessionsData.ts`.
 // Qualquer novo item adicionado lá será renderizado automaticamente em linhas de 5.
 
-function normalizeClientSessionDays(entries) {
-  return entries.map((entry, index) => {
-    const dayNumber =
-      typeof entry.dayNumber === 'number' && Number.isFinite(entry.dayNumber)
-        ? entry.dayNumber
-        : index + 1;
-    const title = (entry.title && String(entry.title).trim()) || `Dia ${dayNumber}`;
-    const id = (entry.id && String(entry.id).trim()) || `dia-${dayNumber}`;
-    return {
-      id,
-      dayNumber,
-      title,
-      romanDate: (entry.romanDate && String(entry.romanDate).trim()) || `Dia ${dayNumber}`,
-      chapterTitle:
-        (entry.chapterTitle && String(entry.chapterTitle).trim()) || 'Registro da Sessão',
-      location: (entry.location && String(entry.location).trim()) || 'Roma',
-      paragraphs: Array.isArray(entry.paragraphs)
-        ? entry.paragraphs.filter((p) => typeof p === 'string' && p.trim().length > 0)
-        : [],
-    };
-  });
-}
+import { SESSION_DAYS, normalizeSessionDays } from './campaignStaticData.js';
 
-let sessionDays = [];
+let sessionDays = normalizeSessionDays(SESSION_DAYS);
 let currentDayIndex = -1;
 
 function escapeHtml(text) {
@@ -173,22 +152,9 @@ function setupSessionDialog() {
   });
 }
 
-async function initSessionsPage() {
+function initSessionsPage() {
   setupSessionDialog();
   renderSessionBlocks();
-
-  try {
-    const response = await fetch('/api/sessions');
-    if (response.ok) {
-      const payload = await response.json();
-      if (Array.isArray(payload.sessions) && payload.sessions.length > 0) {
-        sessionDays = normalizeClientSessionDays(payload.sessions);
-        renderSessionBlocks();
-      }
-    }
-  } catch {
-    // Fallback local mantém os blocos imediatamente disponíveis.
-  }
 }
 
 initSessionsPage();

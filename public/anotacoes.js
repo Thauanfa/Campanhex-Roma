@@ -1,29 +1,19 @@
+import { PLAYER_NOTE_CHARACTERS } from './campaignStaticData.js';
 import {
   extractPlainTextPreview,
   sanitizeRichNoteHtml,
   savePlayerNoteToFirestore,
   subscribePlayerNote,
-} from '/public/firebaseNotes.js';
+} from './firebaseNotes.js';
 
-let playerNotes = [
-  {
-    id: 'ulrich-baltazar',
-    name: 'Ulrich Baltazar',
-    subtitle: 'Caderno de Campanha',
-    contentHtml: '',
-  },
-  {
-    id: 'aurelia-pazzi',
-    name: 'Aurelia Pazzi',
-    subtitle: 'Caderno de Campanha',
-    contentHtml: '',
-  },
-];
+let playerNotes = PLAYER_NOTE_CHARACTERS.map((char) => ({
+  ...char,
+  contentHtml: '',
+}));
 
 let activeNoteId = '';
 let isEditingNote = false;
 const noteUnsubscribers = new Map();
-const firestoreLoadedNotes = new Set();
 
 function escapeHtml(text) {
   return String(text)
@@ -152,6 +142,18 @@ function updateToolbarActiveStates() {
   });
 }
 
+function setNoteError(message) {
+  const errorEl = document.getElementById('note-editor-error');
+  if (!errorEl) return;
+  if (message) {
+    errorEl.textContent = message;
+    errorEl.classList.remove('hidden');
+  } else {
+    errorEl.textContent = '';
+    errorEl.classList.add('hidden');
+  }
+}
+
 function setNoteEditMode(editing) {
   const viewEl = document.getElementById('note-view');
   const editorContainer = document.getElementById('note-editor');
@@ -160,6 +162,7 @@ function setNoteEditMode(editing) {
   if (!viewEl || !editorContainer || !richEditor || !editBtn) return;
 
   isEditingNote = editing;
+  setNoteError('');
 
   viewEl.classList.toggle('hidden', editing);
   editorContainer.classList.toggle('hidden', !editing);
@@ -220,43 +223,24 @@ async function saveActiveNote() {
   if (!note || !richEditor || !saveBtn) return;
 
   const cleanHtml = sanitizeRichNoteHtml(richEditor.innerHTML);
+  setNoteError('');
   saveBtn.disabled = true;
+  saveBtn.textContent = 'Salvando...';
 
   try {
-    const [firestoreResult, serverResult] = await Promise.allSettled([
-      savePlayerNoteToFirestore(note.id, note.name, cleanHtml),
-      fetch(`/api/notes/${encodeURIComponent(note.id)}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contentHtml: cleanHtml }),
-      }),
-    ]);
-
-    let nextHtml = cleanHtml;
-    if (
-      firestoreResult.status === 'fulfilled' &&
-      typeof firestoreResult.value?.contentHtml === 'string'
-    ) {
-      nextHtml = firestoreResult.value.contentHtml;
-    } else if (
-      serverResult.status === 'fulfilled' &&
-      serverResult.value.ok
-    ) {
-      const saved = await serverResult.value.json();
-      if (typeof saved.contentHtml === 'string') {
-        nextHtml = sanitizeRichNoteHtml(saved.contentHtml);
-      }
-    }
-
-    note.contentHtml = nextHtml;
+    const saved = await savePlayerNoteToFirestore(note.id, note.name, cleanHtml);
+    note.contentHtml =
+      typeof saved?.contentHtml === 'string' ? saved.contentHtml : cleanHtml;
     renderNoteCards();
     renderActiveNoteView(note.contentHtml);
     setNoteEditMode(false);
   } catch {
-    renderActiveNoteView(note.contentHtml);
-    setNoteEditMode(false);
+    setNoteError(
+      'Não foi possível salvar no Firestore. Verifique sua conexão e tente novamente.',
+    );
   } finally {
     saveBtn.disabled = false;
+    saveBtn.textContent = 'Salvar';
   }
 }
 
@@ -266,12 +250,10 @@ function subscribeAllNotesToFirestore() {
     const unsub = subscribePlayerNote(
       note.id,
       (remote) => {
-        if (!remote) return;
-        firestoreLoadedNotes.add(note.id);
         const target = playerNotes.find((item) => item.id === note.id);
         if (!target) return;
 
-        target.contentHtml = remote.contentHtml || '';
+        target.contentHtml = remote?.contentHtml || '';
         renderNoteCards();
 
         if (activeNoteId === note.id && !isEditingNote) {
@@ -375,33 +357,10 @@ function setupNoteDialog() {
   setupToolbar();
 }
 
-async function initNotesPage() {
+function initNotesPage() {
   setupNoteDialog();
   renderNoteCards();
   subscribeAllNotesToFirestore();
-
-  try {
-    const response = await fetch('/api/notes');
-    if (response.ok) {
-      const payload = await response.json();
-      if (Array.isArray(payload.notes)) {
-        payload.notes.forEach((incoming) => {
-          if (firestoreLoadedNotes.has(incoming.id)) return;
-          const target = playerNotes.find((item) => item.id === incoming.id);
-          if (target && typeof incoming.contentHtml === 'string') {
-            target.contentHtml = sanitizeRichNoteHtml(incoming.contentHtml);
-          }
-        });
-        renderNoteCards();
-        const active = getActiveNote();
-        if (active && !isEditingNote && !firestoreLoadedNotes.has(active.id)) {
-          renderActiveNoteView(active.contentHtml);
-        }
-      }
-    }
-  } catch {
-    // Mantém estado local + Firestore em tempo real.
-  }
 }
 
 initNotesPage();

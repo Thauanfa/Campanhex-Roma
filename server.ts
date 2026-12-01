@@ -40,6 +40,7 @@ const rootIndexPath = path.join(__dirname, 'index.html');
 const sessoesPath = path.join(__dirname, 'sessoes.html');
 const npcsPath = path.join(__dirname, 'npcs.html');
 const anotacoesPath = path.join(__dirname, 'anotacoes.html');
+const lorePath = path.join(__dirname, 'lore.html');
 const commentsStore = new NpcCommentsFileStore(
   path.join(__dirname, 'data', 'npc-comments.json'),
 );
@@ -183,31 +184,12 @@ app.get(['/anotacoes', '/anotacoes.html'], (_req, res) => {
   res.sendFile(anotacoesPath);
 });
 
+app.get('/favicon.ico', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'favicon.ico'));
+});
+
 app.get(['/lore', '/lore.html'], (_req, res) => {
-  const pageTitle = 'Lore';
-  res.status(200).send(`<!doctype html>
-<html lang="pt-BR" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${pageTitle} · Campanhex</title>
-    <script>
-      try {
-        if (localStorage.getItem('campanhex-theme') === 'light') {
-          document.documentElement.classList.remove('dark');
-        }
-      } catch (e) {}
-    </script>
-    <link rel="stylesheet" href="/public/styles.css" />
-  </head>
-  <body class="min-h-dvh flex items-center justify-center bg-[#EDEAE4] dark:bg-[#120F0E] text-[#242021] dark:text-[#F4EFE6] p-4 sm:p-6">
-    <main class="max-w-md w-full bg-[#F5F3EF] dark:bg-[#1A1414] border border-[#D5CFC7] dark:border-[#3A2322] rounded-lg p-6 sm:p-8 text-center space-y-4">
-      <h1 class="font-display text-2xl sm:text-3xl font-bold">${pageTitle}</h1>
-      <p class="text-sm text-[#5E5758] dark:text-[#C5BBB3]">Página dedicada em preparação.</p>
-      <a href="/" class="inline-block px-5 py-2.5 text-xs font-semibold text-[#FCFBF8] bg-[#8B1E1E] rounded-md hover:bg-[#6E1616] transition-colors touch-manipulation">Voltar à página inicial</a>
-    </main>
-  </body>
-</html>`);
+  res.sendFile(lorePath);
 });
 
 app.get('/{*splat}', (_req, res) => {

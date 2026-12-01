@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página não encontrada · Campanhex</title>
+    <link rel="icon" href="./favicon.ico" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('campanhex-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./public/styles.css" />
+  </head>
+  <body class="relative min-h-dvh flex items-center justify-center bg-[#EDEAE4] dark:bg-[#120F0E] text-[#242021] dark:text-[#F4EFE6] p-4 sm:p-6">
+    <main class="max-w-md w-full bg-[#F5F3EF] dark:bg-[#1A1414] border border-[#D5CFC7] dark:border-[#3A2322] rounded-lg p-6 sm:p-8 text-center space-y-4">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#8E2E33] dark:text-[#D95B54]">
+        Caminho Desconhecido
+      </p>
+      <h1 class="font-display text-2xl sm:text-3xl font-bold">Página não encontrada</h1>
+      <p class="text-sm text-[#5E5758] dark:text-[#C5BBB3]">
+        O pergaminho solicitado não está nos arquivos da campanha.
+      </p>
+      <a
+        href="./"
+        class="inline-block px-5 py-2.5 text-xs font-semibold text-[#FCFBF8] bg-[#8B1E1E] rounded-md hover:bg-[#6E1616] transition-colors touch-manipulation"
+      >
+        Voltar à página inicial
+      </a>
+    </main>
+  </body>
+</html>
