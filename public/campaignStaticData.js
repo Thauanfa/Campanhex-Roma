@@ -1,231 +1,119 @@
-// src/sessionsData.ts
-var SESSION_DAYS = [
-  {
-    id: "29/11/2026",
-    dayNumber: 1,
-    title: "Dia 29/11",
-    romanDate: "Final de Maio",
-    chapterTitle: "Espinha de Baal-Hammon",
-    location: "Sul de Cartago \xB7 Espinha de Baal-Hammon",
-    paragraphs: [
-      "# \u{1F4DC} Resumo da Sess\xE3o: A Travessia da Espinha de Baal",
-      "### \u26FA A Comitiva (NPCs Contratados)",
-      "O mestre estabeleceu as mec\xE2nicas da comitiva no in\xEDcio da sess\xE3o:",
-      '-  **O Guia (Amastan, "O Mordido"):** Concede vantagem em testes de Sobreviv\xEAncia e Natureza para navega\xE7\xE3o, impede que o grupo seja surpreendido e pode garantir sucesso autom\xE1tico em um perigo ambiental (em troca de ficar ferido ou exausto).',
-      "-  **3 Ajudantes de Acampamento:**",
-      "-   **Mago, o Cozinheiro** (50 anos, baixinho, careca e barrigudo).",
-      "-   **Rufus, o Mudo** (30 anos, gigante gentil de quase 2m de altura, teve a l\xEDngua cortada).",
-      "-   **Safi** (16 anos, nativa de olhos cor de mel, empolgada com aventuras).",
-      '-   *B\xF4nus dos Ajudantes:* Enquanto a maioria estiver viva, anulam o *debuff* da regi\xE3o que dificulta o descanso, cuidam dos turnos de vigia noturna e servem como "mochilas vivas" em combate (entregam itens usando a\xE7\xE3o b\xF4nus/livre).',
-      "-  **2 Soldados (Ex-legion\xE1rios):**",
-      '-   **D\xE9cimus, "O Muralha"**.',
-      '-   **Varro, "O Vesgo"** (ironicamente \xF3timo com arco e dardos).',
-      '-   *B\xF4nus dos Soldados:* \xDAteis apenas em combate para atacar ou "tancar" ataques pelos jogadores.'
-    ]
-  }
-];
-function normalizeSessionDays(entries) {
-  return entries.map((entry, index) => {
-    const dayNumber = typeof entry.dayNumber === "number" && Number.isFinite(entry.dayNumber) ? entry.dayNumber : index + 1;
-    const title = entry.title?.trim() || `Dia ${dayNumber}`;
-    const id = entry.id?.trim() || `dia-${dayNumber}`;
-    return {
-      id,
-      dayNumber,
-      title,
-      romanDate: entry.romanDate?.trim() || `Dia ${dayNumber}`,
-      chapterTitle: entry.chapterTitle?.trim() || "Registro da Sess\xE3o",
-      location: entry.location?.trim() || "Roma",
-      paragraphs: Array.isArray(entry.paragraphs) ? entry.paragraphs.filter((p) => typeof p === "string" && p.trim().length > 0) : []
-    };
-  });
-}
+function M(o){if(typeof o!="string")return"";let a=o.replace(/\r\n/g,`
+`).split(`
+`).map(s=>s.replace(/[ \t]+$/g,"").replace(/^\t+/,i=>"  ".repeat(i.length)));for(;a.length>0&&a[0].trim()==="";)a.shift();for(;a.length>0&&a[a.length-1].trim()==="";)a.pop();if(a.length===0)return"";let r=1/0;for(let s of a){if(s.trim()==="")continue;let i=/^ */.exec(s),t=i?i[0].length:0;t<r&&(r=t)}let e=Number.isFinite(r)?r:0;return a.map(s=>s.trim()===""?"":s.slice(e)).join(`
+`).replace(/\n{3,}/g,`
 
-// src/npcsData.ts
-var NPCS_LIST = [
-  {
-    id: "caio-valerio",
-    name: "Caio Val\xE9rio M\xE1ximo",
-    role: "Senador \xB7 Fac\xE7\xE3o Conservadora",
-    image: "/src/assets/images/npc_caio_valerio_1796082487973.jpg",
-    relationships: {
-      player1: "Amig\xE1vel",
-      player2: "Amig\xE1vel",
-      player3: "Neutra"
-    },
-    description: [
-      "Patr\xEDcio veterano de linhagem antiga no Monte Palatino, Caio Val\xE9rio ocupa cadeira na C\xFAria Host\xEDlia h\xE1 quase tr\xEAs d\xE9cadas. Embora evite confrontos abertos no plen\xE1rio, controla uma discreta rede de escribas, clientes e mensageiros particulares dentro das muralhas de Roma.",
-      "Foi ele quem confiou ao grupo os primeiros salvo-condutos para investigar o desaparecimento dos suprimentos da Nona Legi\xE3o. Val\xE9rio teme que o esc\xE2ndalo desencadeie uma nova guerra civil entre as casas ligadas ao comando do Reno.",
-      "Em reuni\xF5es reservadas nas termas ou em sua biblioteca particular, mant\xE9m postura solene e calculista, oferecendo recursos financeiros e acesso aos arquivos senatoriais em troca de absoluto sigilo sobre o envolvimento de sua fam\xEDlia.",
-      "Caso descubram que seu sobrinho aparece nos manifestos apreendidos no Emporium, sua lealdade poder\xE1 ser testada entre a preserva\xE7\xE3o da Rep\xFAblica e a honra de seu pr\xF3prio sangue."
-    ]
-  },
-  {
-    id: "decimo-varo",
-    name: "D\xE9cimo L\xFAcio Varo",
-    role: "Centuri\xE3o da Legio IX",
-    image: "/src/assets/images/npc_decimo_varo_1796082489521.jpg",
-    relationships: {
-      player1: "Amig\xE1vel",
-      player2: "Amig\xE1vel",
-      player3: "Amig\xE1vel"
-    },
-    description: [
-      "Forjado em vinte anos de servi\xE7o pelas fronteiras da G\xE1lia e da Germ\xE2nia, D\xE9cimo L\xFAcio Varo carrega no rosto e na armadura as marcas de quem sempre marchou na vanguarda da primeira coorte. Fala pouco, mede aliados pelos atos em combate e despreza intrigas palacianas.",
-      "Quando metade de sua guarni\xE7\xE3o desapareceu sob ordens falsificadas de cera negra, Varo resistiu com sete legion\xE1rios leais dentro do Castrum Nono at\xE9 a chegada dos aventureiros pela Via Flaminia.",
-      "Reconhece o grupo como irm\xE3os de armas e compartilha sem reservas mapas militares atualizados, senhas de acampamento e informa\xE7\xF5es sobre o tr\xE1fico de armas que alimenta os rebeldes al\xE9m do limes.",
-      "Seu \xFAnico objetivo declarado \xE9 recuperar a \xE1guia desaparecida da companhia e levar os traidores diante da lei marcial antes da chegada do inverno."
-    ]
-  },
-  {
-    id: "livia-aurelia",
-    name: "L\xEDvia Aur\xE9lia",
-    role: "Procuradora Naval de \xD3stia",
-    image: "/src/assets/images/npc_livia_aurelia_1796082489020.jpg",
-    relationships: {
-      player1: "Amig\xE1vel",
-      player2: "Neutra",
-      player3: "Hostil"
-    },
-    description: [
-      "Respons\xE1vel pelos registros portu\xE1rios de gr\xE3os, ferro e tributos que abastecem a capital a partir do Mare Nostrum, L\xEDvia Aur\xE9lia conhece cada navio mercante que atraca entre \xD3stia e o Emporium fluvial.",
-      "Sua alian\xE7a com o grupo \xE9 estritamente transacional: liberou cavalos de posta e documentos navais apenas ap\xF3s garantir que qualquer carregamento confiscado passasse primeiro sob sua cust\xF3dia oficial.",
-      "Mant\xE9m espi\xF5es entre estivadores eg\xEDpcios e capit\xE3es da Hisp\xE2nia, preferindo resolver impasses com contratos selados ou press\xF5es comerciais em vez de l\xE2minas.",
-      "Embora admire a ousadia de alguns membros da party, desconfia profundamente de quem questiona sua autoridade nas docas e n\xE3o hesitar\xE1 em fechar os portos caso seus interesses sejam amea\xE7ados."
-    ]
-  },
-  {
-    id: "flavia-sulpicia",
-    name: "Fl\xE1via Sulp\xEDcia",
-    role: "\xC1ugure do Templo de Marte",
-    image: "/src/assets/images/npc_flavia_sulpicia_1796082489458.jpg",
-    relationships: {
-      player1: "Neutra",
-      player2: "Neutra",
-      player3: "Amig\xE1vel"
-    },
-    description: [
-      "Guardi\xE3 dos press\xE1gios sagrados junto \xE0s colunatas do Campo de Marte, Fl\xE1via Sulp\xEDcia dedica os dias \xE0 leitura das chamas dos braseiros, do voo das aves e dos antigos livros sibilinos mantidos sob chave sacerdotal.",
-      "Antes mesmo do mensageiro cair nos degraus do Senado, ela j\xE1 havia alertado os tribunos sobre tr\xEAs \xE1guias envoltas em n\xE9voa vermelha. Suas palavras costumam soar enigm\xE1ticas, pois evita apontar culpados sem antes confirmar a vontade dos deuses.",
-      "Entregou ao grupo uma tabuinha de cera com tr\xEAs nomes riscados e pode decifrar inscri\xE7\xF5es arcaicas encontradas no santu\xE1rio submerso ao norte da fronteira.",
-      "Permanece observadora distante dos conflitos pol\xEDticos, guiada apenas pelos press\xE1gios que anunciam se Roma sobreviver\xE1 \xE0 conspira\xE7\xE3o atual."
-    ]
-  },
-  {
-    id: "marco-sejano",
-    name: "Marco \xC9lio Sejano",
-    role: "Prefeito da Guarda Pretoriana",
-    image: "/src/assets/images/npc_marco_sejano_1796082490906.jpg",
-    relationships: {
-      player1: "Hostil",
-      player2: "Hostil",
-      player3: "Neutra"
-    },
-    description: [
-      "Comandante implac\xE1vel das coortes aquarteladas pr\xF3ximas ao Palatino, Marco \xC9lio Sejano enxerga qualquer investiga\xE7\xE3o independente dentro da cidade como afronta direta \xE0 autoridade da Guarda Pretoriana.",
-      "Desde que o grupo ocultou o cilindro de bronze da Nona Legi\xE3o na noite das Kalendas de Mar\xE7o, suas patrulhas passaram a vigiar as casas seguras pr\xF3ximas ao Teatro de Marcelo e interceptar mensageiros ligados ao senador Val\xE9rio.",
-      "Frio, met\xF3dico e cercado por informantes em todas as tavernas da Subura, Sejano busca provas de trai\xE7\xE3o contra seus rivais no Senado para consolidar poder absoluto sobre a guarda da capital.",
-      "Qualquer encontro aberto com ele exige cautela extrema: uma \xFAnica contradi\xE7\xE3o diante de seus oficiais pode resultar em pris\xE3o imediata por sedi\xE7\xE3o."
-    ]
-  },
-  {
-    id: "publio-crasso",
-    name: "P\xFAblio Lic\xEDnio Crasso",
-    role: "Tribuno da Fronteira do Reno",
-    image: "/src/assets/images/npc_publio_crasso_1796082491380.jpg",
-    relationships: {
-      player1: "Hostil",
-      player2: "Hostil",
-      player3: "Hostil"
-    },
-    description: [
-      "Herdeiro ambicioso de uma casa equestre endividada, P\xFAblio Lic\xEDnio Crasso abandonou seu posto oficial na G\xE1lia Cisalpina para conduzir desvios secretos de armas legion\xE1rias e rel\xEDquias antigas rumo ao norte.",
-      "Os livros-raz\xE3o apreendidos nos armaz\xE9ns do Emporium ligam diretamente sua assinatura aos carregamentos trocados por ouro n\xE3o cunhado e \xE0s ordens em cera negra que dividiram a guarni\xE7\xE3o do Castrum Nono.",
-      "Arrogante e cercado por mercen\xE1rios recrutados fora do Imp\xE9rio, Crasso considera o grupo o \xFAnico obst\xE1culo restante entre seus planos no santu\xE1rio antigo e um acordo clandestino com emiss\xE1rios orientais.",
-      "Ap\xF3s a perda do cofre com os pergaminhos originais na n\xE9voa do bosque, jurou eliminar todos os integrantes da party antes que seus nomes cheguem ao plen\xE1rio em Roma."
-    ]
-  }
-];
-function normalizeStance(value) {
-  const normalized = (value || "").trim().toLowerCase();
-  if (normalized === "amig\xE1vel" || normalized === "amigavel" || normalized === "aliado") {
-    return "Amig\xE1vel";
-  }
-  if (normalized === "hostil" || normalized === "inimigo") {
-    return "Hostil";
-  }
-  return "Neutra";
-}
-function stanceToScore(stance) {
-  if (stance === "Amig\xE1vel") return 1;
-  if (stance === "Hostil") return -1;
-  return 0;
-}
-function computePartyRelationship(relationships) {
-  const sum = stanceToScore(relationships.player1) + stanceToScore(relationships.player2) + stanceToScore(relationships.player3);
-  const average = sum / 3;
-  if (average >= 0.5) return "Amig\xE1vel";
-  if (average <= -0.5) return "Hostil";
-  return "Neutra";
-}
-function slugifyNpcId(name, index) {
-  const slug = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  return slug || `npc-${index + 1}`;
-}
-function normalizeNpcEntries(entries) {
-  return entries.map((entry, index) => {
-    const name = entry.name?.trim() || `Personagem ${index + 1}`;
-    const id = entry.id?.trim() || slugifyNpcId(name, index);
-    const relationships = {
-      player1: normalizeStance(entry.relationships?.player1),
-      player2: normalizeStance(entry.relationships?.player2),
-      player3: normalizeStance(entry.relationships?.player3)
-    };
-    const descriptionList = Array.isArray(entry.description) ? entry.description : typeof entry.description === "string" ? entry.description.split(/\n+/) : [];
-    const description = descriptionList.map((p) => p.trim()).filter((p) => p.length > 0);
-    return {
-      id,
-      name,
-      role: entry.role?.trim() || "",
-      image: entry.image?.trim() || "",
-      relationships,
-      partyRelationship: computePartyRelationship(relationships),
-      description
-    };
-  });
-}
+`).trim()}function y(o){return o.map((a,r)=>{let e=typeof a.dayNumber=="number"&&Number.isFinite(a.dayNumber)?a.dayNumber:r+1,d=a.title?.trim()||`Dia ${e}`,s=a.id?.trim()||`dia-${e}`,i=typeof a.content=="string"?a.content:typeof a.markdown=="string"?a.markdown:"",t=M(i),c=Array.isArray(a.paragraphs)?a.paragraphs.filter(l=>typeof l=="string"&&l.trim().length>0):[],u=c.length>0?c:t?t.split(/\n{2,}/).map(l=>l.trim()).filter(Boolean):[],n={id:s,dayNumber:e,title:d,romanDate:a.romanDate?.trim()||`Dia ${e}`,chapterTitle:a.chapterTitle?.trim()||"Registro da Sess\xE3o",location:a.location?.trim()||"Roma",paragraphs:u};return t&&(n.content=t),n})}var B=y([{id:"29/11/2026",dayNumber:1,title:"Dia 29/11",romanDate:"Final de Maio",chapterTitle:"Espinha de Baal-Hammon",location:"Sul de Cartago \xB7 Espinha de Baal-Hammon",content:`
+# \u{1F4DC} Resumo da Sess\xE3o: A Travessia da Espinha de Baal
 
-// src/playerNotesData.ts
-var PLAYER_NOTE_CHARACTERS = [
-  {
-    id: "ulrich-baltazar",
-    name: "Ulrich Baltazar",
-    subtitle: "Caderno de Campanha"
-  },
-  {
-    id: "aurelia-pazzi",
-    name: "Aurelia Pazzi",
-    subtitle: "Caderno de Campanha"
-  }
-];
+### \u26FA A Comitiva (NPCs Contratados)
+O mestre estabeleceu as mec\xE2nicas da comitiva no in\xEDcio da sess\xE3o:
+*   **O Guia (Amastan, "O Mordido"):** Concede vantagem em testes de Sobreviv\xEAncia e Natureza para navega\xE7\xE3o, impede que o grupo seja surpreendido e pode garantir sucesso autom\xE1tico em um perigo ambiental (em troca de ficar ferido ou exausto).
+*   **3 Ajudantes de Acampamento:**
+    *   **Mago, o Cozinheiro** (50 anos, baixinho, careca e barrigudo).
+    *   **Rufus, o Mudo** (30 anos, gigante gentil de quase 2m de altura, teve a l\xEDngua cortada).
+    *   **Safi** (16 anos, nativa de olhos cor de mel, empolgada com aventuras).
+    *   *B\xF4nus dos Ajudantes:* Enquanto a maioria estiver viva, anulam o *debuff* da regi\xE3o que dificulta o descanso, cuidam dos turnos de vigia noturna e servem como "mochilas vivas" em combate (entregam itens usando a\xE7\xE3o b\xF4nus/livre).
+*   **2 Soldados (Ex-legion\xE1rios):**
+    *   **D\xE9cimus, "O Muralha"**.
+    *   **Varro, "O Vesgo"** (ironicamente \xF3timo com arco e dardos).
+    *   *B\xF4nus dos Soldados:* \xDAteis apenas em combate para atacar ou "tancar" ataques pelos jogadores.
 
-// src/campaignStaticData.ts
-function resolveStaticAssetUrl(rawPath) {
-  const trimmed = typeof rawPath === "string" ? rawPath.trim() : "";
-  if (!trimmed) return "";
-  if (/^(https?:|data:|blob:|\.?\.\/)/i.test(trimmed)) {
-    return trimmed;
-  }
-  if (trimmed.startsWith("/")) {
-    return `.${trimmed}`;
-  }
-  return `./${trimmed}`;
-}
-export {
-  NPCS_LIST,
-  PLAYER_NOTE_CHARACTERS,
-  SESSION_DAYS,
-  normalizeNpcEntries,
-  normalizeSessionDays,
-  resolveStaticAssetUrl
-};
+---
+
+## \u2600\uFE0F Dia 1: O In\xEDcio da Subida
+
+### 1. A Nascente "Cristalina" e o Calor Extremo
+*   Ao iniciarem a subida pelas rochas sedimentares sob tempestades de raios distantes, o Guia alerta sobre os monstros locais: Manticoras, C\xE3es Infernais e uma chance rar\xEDssima de *Wyverns* (ele diz inicialmente nunca ter visto um).
+*   **O Primeiro Perigo:** O grupo encontra uma bela nascente de \xE1gua cristalina e brilhante. Os NPCs correm para encher os cantis, mas **Baltazar tira um 20 Natural (26 total) em Sobreviv\xEAncia**.
+*   Com muita "farma\xE7\xE3o de aura", Baltazar impede os servos, recolhe a \xE1gua num c\xE1lice de prata (que escurece imediatamente devido \xE0 rea\xE7\xE3o qu\xEDmica com o enxofre) e a derrama no ch\xE3o. A \xE1gua corroi a rocha formando a figura de uma caveira negra \u2014 estava contaminada por sais pesados de enxofre e energia necrom\xE2ntica (teria reduzido o HP m\xE1ximo de quem bebesse). Baltazar solta a frase de efeito: *"Desta \xE1gua n\xE3o bebereis!"*.
+*   **O Calor Escalante:** Logo depois, o grupo enfrenta uma onda de calor extremo. No teste de resist\xEAncia de Constitui\xE7\xE3o, **tanto Aur\xE9lia quanto Baltazar tiram 20 Natural seguidos** (chance de 1 em 400). Eles resistem ao calor como se fosse uma brisa fresca, inspirando toda a comitiva a seguir sem exaust\xE3o.
+
+### 2. A Primeira Bifurca\xE7\xE3o e o Leito do Rio de Esc\xF3ria
+*   O grupo chega a uma divis\xE3o no caminho:
+    *   **Esquerda:** Estrada Militar Antiga (escadarias p\xFAnicas sem parapeito, caminho mais r\xE1pido, mas alto risco de queda para os camelos e NPCs).
+    *   **Direita:** Leito do Rio de Esc\xF3ria (uma fenda escura com restos de fundi\xE7\xE3o de bronze da \xE9poca das Guerras P\xFAnicas; oferece sombra e prote\xE7\xE3o contra voadores, mas cheia de bols\xF5es de g\xE1s sulf\xFArico e iodo fervente).
+*   Baltazar usa o ritual **Aug\xFArio** para fazer v\xE1rias perguntas e descobre que os NPCs t\xEAm muito mais chance de morrer na escadaria da esquerda. Eles escolhem a **direita**.
+*   **A Travessia:** Baltazar instrui todos a amarrarem panos \xFAmidos no rosto. O ch\xE3o \xE9 coberto por uma crosta cinzenta falsa sobre magma e gases (eles veem uma cabra pisar em falso e ser queimada viva por um g\xEAiser).
+*   Aur\xE9lia assume a lideran\xE7a (usando *Prote\xE7\xE3o contra Energia: Fogo* e *Prote\xE7\xE3o contra Veneno* em si mesma), enquanto Baltazar a auxilia do alto do camelo identificando a colora\xE7\xE3o qu\xEDmica do solo (enxofre amarelado, iodo arroxeado). Com testes alt\xEDssimos de Percep\xE7\xE3o e Natureza (usando *Inspira\xE7\xE3o Heroica*), eles guiam a fila indiana perfeitamente, sem que nenhum camelo ou NPC pise em falso.
+
+### 3. O Rel\xE2mpago Tit\xE2nico
+*   Saindo do leito do rio, o grupo sente gosto de oz\xF4nio/metal na boca e seus pelos e cabelos ficam arrepiados: energia est\xE1tica alt\xEDssima.
+*   Baltazar percebe o perigo iminente e grita para todos se juntarem a ele. Em uma rea\xE7\xE3o r\xE1pida, ele conjura **Parede de For\xE7a (Wall of Force)** formando uma c\xFApula/parab\xF3lica sobre toda a comitiva e os camelos.
+*   Segundos depois, um **Rel\xE2mpago Tit\xE2nico** (roxo e vermelho) cai das nuvens direto sobre eles, mas \xE9 inteiramente dissipado pela barreira m\xE1gica, poupando o grupo e os NPCs de um dano massivo (8d10 de dano el\xE9trico) que teria matado v\xE1rios ajudantes.
+
+---
+
+## \u{1F319} Noite 1: O Acampamento, Revela\xE7\xF5es e Emboscada
+
+### 1. O Acampamento Seguro e Lore do Culto
+*   Chegando ao primeiro ponto de descanso \xE0s 17h30, Baltazar desenha um quadrado no ch\xE3o, faz um descanso curto para trocar magias e conjura **Santu\xE1rio Privado de Mordenkainen**, bloqueando som, vis\xE3o, adivinha\xE7\xE3o e teletransporte de fora para dentro (inclusive para impedir que a vampira os atormente em sonhos).
+*   Aur\xE9lia toca sua harpa enquanto Baltazar usa ilus\xF5es para criar uma aurora boreal, mantendo a moral alta (Baltazar planeja secretamente usar a imagem de Aur\xE9lia como uma figura messi\xE2nica/santa para manipular as massas no futuro).
+*   **Conversa com o Guia:** Amastan mostra uma cicatriz horr\xEDvel no ombro. Ele confessa que mentiu antes: a mordida foi de uma **Leucrota Matriarca**, que arrancou sua armadura anos atr\xE1s.
+*   Ele tamb\xE9m menciona que pessoas estranhas vestindo mantos negros passaram pelo acampamento dias atr\xE1s usando um s\xEDmbolo no pesco\xE7o: um **Triskelion** (roda de tr\xEAs raios dentro de um c\xEDrculo).
+*   **Cr\xEDtico de Hist\xF3ria:** Aur\xE9lia analisa o desenho do s\xEDmbolo na areia e **tira um 20 Natural em Hist\xF3ria**. Ela reconhece o s\xEDmbolo de imediato e desbloqueia informa\xE7\xF5es vitais sobre um dos l\xEDderes do culto:
+    *   Trata-se de **Appius Cethegus Paetus**, um pesquisador oficial das artes arcanas do Imp\xE9rio Romano, sem qualquer \xE9tica, ligado ao ex\xE9rcito e que trabalha junto ao Senador das luvas vermelhas.
+    *   Aur\xE9lia lembra de t\xEA-lo ouvido conversar com seu pai em um jantar sobre experimentos de hibridiza\xE7\xE3o para criar um **"Meio-Wyvern" (Werewyvern)** chamado **Beri**.
+    *   Ao ouvir o nome "Appius", o Guia revela que conheceu esse menino h\xE1 15 anos: ap\xF3s as for\xE7as imperiais ferirem mortalmente um Wyvern que atacou o forte, encontraram uma crian\xE7a sem mem\xF3ria numa caverna se alimentando da carne do monstro morto. Deram a ele o nome de Appius, e logo depois autoridades o levaram embora.
+
+### 2. A Emboscada das Leucrotas
+*   Durante a noite, como o som de fora ainda entrava na barreira, uma voz ecoa do c\xE2nion pedindo socorro em latim: *"Ajudem-me, pelos deuses! Quebrei minhas pernas! Sou um cidad\xE3o romano rico, eu pago em ouro!"*.
+*   **Mago, o Cozinheiro**, movido pela gan\xE2ncia (ou ingenuidade), sai correndo da barreira sozinho na escurid\xE3o para "ajudar".
+*   **Rufus, o Mudo**, acorda Aur\xE9lia desesperado fazendo gestos e sons guturais. Aur\xE9lia falha no teste de Intui\xE7\xE3o, acredita que h\xE1 mesmo algu\xE9m morrendo l\xE1 fora, conjura *Luz* no escudo, monta em seu cavalo e galopa para o c\xE2nion, mandando avisar Baltazar.
+*   Baltazar acorda, tira um **20 Natural em Intui\xE7\xE3o** e percebe na hora pela entona\xE7\xE3o rob\xF3tica e repetitiva que a voz \xE9 uma armadilha de um monstro imitador. Ele ordena que ningu\xE9m mais saia do santu\xE1rio, conjura *Invisibilidade* em si mesmo e corre a p\xE9 atr\xE1s de Aur\xE9lia.
+*   **O Combate:**
+    *   Aur\xE9lia encontra o cozinheiro no ch\xE3o sendo estra\xE7alhado por duas **Leucrotas**. Ela usa o teleporte da montaria para passar por uma delas.
+    *   No primeiro turno, Aur\xE9lia derruba uma Leucrota e acerta um **Cr\xEDtico com Destrui\xE7\xE3o Divina (Divine Smite)**, causando 43 de dano de uma s\xF3 vez.
+    *   Das sombras (com um teste absurdo de furtividade e iniciativa), surge a **Leucrota Matriarca** (branca com listras de zebra, presas gigantes e saliva \xE1cida). Ela ataca Aur\xE9lia tr\xEAs vezes, acertando mordida \xE1cida e cascos. A armadura de Adamante de Aur\xE9lia a salva de um cr\xEDtico, mas ela fica muito ferida.
+    *   Baltazar chega ao combate e usa *Lan\xE7a Ps\xEDquica de Raulothim* (4\xBA n\xEDvel) na Matriarca, que falha no teste de Intelig\xEAncia e fica **Incapacitada** babando.
+    *   No turno seguinte, Aur\xE9lia usa *Canalizar Divindade* para criar uma barreira de flocos de luz (46 pontos de vida tempor\xE1rios/absor\xE7\xE3o na aura) e conjura *Velocidade (Haste)* em si mesma.
+    *   Baltazar usa *Porta Dimensional* (com efeito visual de cortinas de teatro) para teleportar para o topo do penhasco de 3 metros, ficando dentro da aura de Aur\xE9lia.
+    *   A Matriarca se recupera e usa seu **Grito Cacof\xF4nico** (mistura de risada man\xEDaca com os gritos de suas v\xEDtimas passadas), mas ambos passam no teste de Sabedoria e a barreira de Aur\xE9lia absorve todo o dano ps\xEDquico.
+    *   **O Cl\xEDmax do Combate:** Sob a luz da Lua Cheia, Baltazar conjura sua magia exclusiva de 5\xBA n\xEDvel (recuperada antes): **Fulgor de Tr\xEDvia (Apogeu da Lua Cheia)**. Tr\xEAs colunas de luz azulada descem do c\xE9u causando **70 de dano radiante** em \xE1rea, cegando, derrubando e atordoando as Leucrotas normais (que morrem carbonizadas na hora) e deixando a Matriarca \xE0 beira da morte.
+    *   *O Pre\xE7o do Sacrif\xEDcio:* Por ser uma magia de sacrif\xEDcio, o pr\xF3prio Baltazar queima com a luz lunar, sofrendo 47 de dano. Ele teria ca\xEDdo a 0 HP, mas Aur\xE9lia usa sua rea\xE7\xE3o e o restante de sua barreira de luz para absorver 20 de dano, salvando a vida do mago.
+    *   Baltazar ainda empurra a Matriarca contra a parede, e Aur\xE9lia a finaliza com golpes de machado e *Smite*.
+
+### 3. A Apari\xE7\xE3o na Lua e a Bronca
+*   Assim que a Matriarca morre, a luz da lua cheia \xE9 bloqueada por uma silhueta imensa no topo do penhasco: o **Werewyvern (Meio-Wyvern)** \u2014 uma criatura drac\xF4nica humanoide avermelhada, com veias brancas, asas e um ferr\xE3o na cauda. Ele solta um rugido aterrorizante que ecoa pelo c\xE2nion e levanta voo, desaparecendo na noite.
+*   Baltazar, furioso e queimado, agarra o cozinheiro Mago pelo pesco\xE7o, esfrega a cara dele na costela carbonizada da Leucrota e o amea\xE7a de morte (e necromancia) caso desobede\xE7a ordens novamente. Aur\xE9lia usa *P\xE9rola do Poder* e *Curar Ferimentos* para curar a si mesma e a Baltazar, mas se recusa a gastar magia curando o cozinheiro imprudente.
+*   De volta ao acampamento, eles d\xE3o uma bronca geral nos NPCs (e riem da situa\xE7\xE3o de terem deixado um vigia mudo para dar o alarme). Aur\xE9lia abre suas asas angelicais e toca harpa para acalmar a todos antes de dormirem.
+
+---
+
+## \u2600\uFE0F Dia 2: O Bols\xE3o de V\xE1cuo e as Minas de Baal
+
+### 1. Preparativos e Loot
+*   Pela manh\xE3, com a ajuda do soldado **Varro, o Vesgo**, Aur\xE9lia passa 15 minutos esfolando a Leucrota Matriarca e obt\xE9m a **Pele de Leucrota Matriarca** (item art\xEDstico valioso para venda).
+*   Baltazar aplica em si mesmo o **Unguento do Escorpi\xE3o Dourado** (da velha), garantindo vantagem em testes de Constitui\xE7\xE3o contra calor extremo por 3 dias. (Eles decidem guardar a *\xC2nfora de Vinho Gelado* para depois).
+*   Eles elogiam os soldados e Rufus por terem mantido a posi\xE7\xE3o na noite anterior e avisam o Guia sobre a presen\xE7a do *Werewyvern* na regi\xE3o.
+
+### 2. O Bols\xE3o de V\xE1cuo T\xE9rmico
+*   Caminhando para uma \xE1rea mais vulc\xE2nica, o grupo cai repentinamente em uma depress\xE3o no terreno: um **Bols\xE3o de V\xE1cuo T\xE9rmico**, onde gases pesados expulsam o oxig\xEAnio. Chamas se apagam, \xE9 imposs\xEDvel falar (sem magias com componente verbal l\xE1 dentro) e todos come\xE7am a sufocar.
+*   **O Resgate \xC9pico:**
+    *   Aur\xE9lia e Baltazar ativam suas habilidades de Aasimar (asas de luz e caudas de raposa girat\xF3rias ao estilo "Tails") e voam para fora do bols\xE3o.
+    *   Fora do v\xE1cuo, Baltazar conjura *Velocidade (Haste)* em Aur\xE9lia, que tamb\xE9m usa *Aprimorar Habilidade (For\xE7a do Touro)* em si mesma.
+    *   O Guia e um soldado conseguem escalar sozinhos. A montaria de Aur\xE9lia teleporta tirando a jovem Safi de l\xE1.
+    *   Baltazar tenta descer voando para puxar Rufus e outro soldado, mas tira uma **Falha Cr\xEDtica (1 Natural)** em Atletismo, n\xE3o aguenta o peso do gigante, perde a transforma\xE7\xE3o de Aasimar e cai de volta no buraco sem ar.
+    *   Aur\xE9lia, super-buffada, desce chutando as paredes do c\xE2nion, agarra Baltazar pelo colarinho, pega um soldado e um camelo cheio de \xE1gua debaixo do bra\xE7o e salta para fora.
+    *   Para salvar Rufus e os \xFAltimos 4 camelos antes que morressem asfixiados, Baltazar e os outros jogam uma corda do topo para puxar Rufus, enquanto Aur\xE9lia desce novamente. Usando *Inspira\xE7\xE3o Heroica* e a habilidade *Sortudo (Lucky)*, Aur\xE9lia tira um **20 Natural (totalizando 33 em Atletismo!)**. Movendo-se na velocidade do som e deixando imagens residuais, ela impulsiona Rufus pela corda e salta carregando dois camelos por viagem nos bra\xE7os, salvando 100% da comitiva e das montarias sem nenhuma baixa.
+
+### 3. Mentoria para Safi e a Segunda Bifurca\xE7\xE3o
+*   Ap\xF3s o resgate, o Guia pergunta se eles s\xE3o Aasimares (Baltazar mente dizendo que apenas girou o rabo muito r\xE1pido para voar).
+*   A jovem **Safi**, maravilhada com o poder deles, anota tudo em seu caderninho e pede conselhos para se tornar uma aventureira. Ap\xF3s discutirem sobre v\xE1rias classes e divindades (Merc\xFArio, Marte, Atena/Minerva), Safi decide que quer ajudar e salvar pessoas, escolhendo seguir o caminho de **Cl\xE9riga de Minerva (Atena)**, sob a promessa de orienta\xE7\xE3o de Aur\xE9lia.
+*   **A Segunda Bifurca\xE7\xE3o:**
+    *   **Esquerda:** Vale dos G\xEAiseres de Cinza (terreno plano e aberto, mas cheio de chamin\xE9s vulc\xE2nicas inst\xE1veis que explodem vapor m\xE1gico).
+    *   **Direita:** As Minas de Baal (rede de t\xFAneis subterr\xE2neos escavados por cartagineses h\xE1 s\xE9culos para extrair cobre e gemas elementais; corta caminho por dentro da montanha e protege do c\xE9u, mas \xE9 um forno escuro com risco de desabamento).
+*   Usando *Aug\xFArio*, Baltazar v\xEA que h\xE1 risco e recompensa ("bem e mal") nas minas. Movidos pela chance de encontrar tesouros, a dupla escolhe ir pelas **Minas de Baal**.
+
+### 4. O Labirinto Subterr\xE2neo (Fim da Sess\xE3o)
+*   Conjurando *Luz*, eles adentram o forno labir\xEDntico de madeira petrificada rangendo.
+*   Baltazar (gastando *Inspira\xE7\xE3o Heroica* ap\xF3s rolar mal na vantagem) e o Guia conseguem navegar pelos t\xFAneis perfeitamente em duas etapas, evitando t\xFAneis que desmoronam logo ao lado.
+*   **Loots Encontrados:** Enquanto caminham, Aur\xE9lia presta aten\xE7\xE3o no ambiente (tirando 12 e depois 23 em Percep\xE7\xE3o). Ela ignora restos de min\xE9rio de cobre no in\xEDcio, mas mais \xE0 frente encontra:
+    *   **13 Pe\xE7as de Ouro (PO)**.
+    *   **Po\xE7\xE3o de Pugilismo** (concede +1d6 de dano de energia em ataques desarmados).
+    *   **Espada Curta +1 (Short Sword +1)**.
+*   **Gancho para a Pr\xF3xima Sess\xE3o (Cliffhanger):** Mais adiante nos t\xFAneis, ambos tiram notas altas em Percep\xE7\xE3o (20 e 21) e ouvem vozes femininas conversando e reclamando no escuro. As criaturas dizem que est\xE3o sendo for\xE7adas a procurar pelo grupo dos jogadores porque *"eles levaram a nossa l\xEDder"* e amea\xE7aram mat\xE1-la caso elas n\xE3o encontrem os aventureiros e deem um fim neles. A sess\xE3o termina com o grupo prestes a decidir como abordar essas criaturas nos t\xFAneis!
+`}]);var H=[{id:"caio-valerio",name:"Caio Val\xE9rio M\xE1ximo",role:"Senador \xB7 Fac\xE7\xE3o Conservadora",image:"/src/assets/images/npc_caio_valerio_1796082487973.jpg",relationships:{player1:"Amig\xE1vel",player2:"Amig\xE1vel",player3:"Neutra"},description:["Patr\xEDcio veterano de linhagem antiga no Monte Palatino, Caio Val\xE9rio ocupa cadeira na C\xFAria Host\xEDlia h\xE1 quase tr\xEAs d\xE9cadas. Embora evite confrontos abertos no plen\xE1rio, controla uma discreta rede de escribas, clientes e mensageiros particulares dentro das muralhas de Roma.","Foi ele quem confiou ao grupo os primeiros salvo-condutos para investigar o desaparecimento dos suprimentos da Nona Legi\xE3o. Val\xE9rio teme que o esc\xE2ndalo desencadeie uma nova guerra civil entre as casas ligadas ao comando do Reno.","Em reuni\xF5es reservadas nas termas ou em sua biblioteca particular, mant\xE9m postura solene e calculista, oferecendo recursos financeiros e acesso aos arquivos senatoriais em troca de absoluto sigilo sobre o envolvimento de sua fam\xEDlia.","Caso descubram que seu sobrinho aparece nos manifestos apreendidos no Emporium, sua lealdade poder\xE1 ser testada entre a preserva\xE7\xE3o da Rep\xFAblica e a honra de seu pr\xF3prio sangue."]},{id:"decimo-varo",name:"D\xE9cimo L\xFAcio Varo",role:"Centuri\xE3o da Legio IX",image:"/src/assets/images/npc_decimo_varo_1796082489521.jpg",relationships:{player1:"Amig\xE1vel",player2:"Amig\xE1vel",player3:"Amig\xE1vel"},description:["Forjado em vinte anos de servi\xE7o pelas fronteiras da G\xE1lia e da Germ\xE2nia, D\xE9cimo L\xFAcio Varo carrega no rosto e na armadura as marcas de quem sempre marchou na vanguarda da primeira coorte. Fala pouco, mede aliados pelos atos em combate e despreza intrigas palacianas.","Quando metade de sua guarni\xE7\xE3o desapareceu sob ordens falsificadas de cera negra, Varo resistiu com sete legion\xE1rios leais dentro do Castrum Nono at\xE9 a chegada dos aventureiros pela Via Flaminia.","Reconhece o grupo como irm\xE3os de armas e compartilha sem reservas mapas militares atualizados, senhas de acampamento e informa\xE7\xF5es sobre o tr\xE1fico de armas que alimenta os rebeldes al\xE9m do limes.","Seu \xFAnico objetivo declarado \xE9 recuperar a \xE1guia desaparecida da companhia e levar os traidores diante da lei marcial antes da chegada do inverno."]},{id:"livia-aurelia",name:"L\xEDvia Aur\xE9lia",role:"Procuradora Naval de \xD3stia",image:"/src/assets/images/npc_livia_aurelia_1796082489020.jpg",relationships:{player1:"Amig\xE1vel",player2:"Neutra",player3:"Hostil"},description:["Respons\xE1vel pelos registros portu\xE1rios de gr\xE3os, ferro e tributos que abastecem a capital a partir do Mare Nostrum, L\xEDvia Aur\xE9lia conhece cada navio mercante que atraca entre \xD3stia e o Emporium fluvial.","Sua alian\xE7a com o grupo \xE9 estritamente transacional: liberou cavalos de posta e documentos navais apenas ap\xF3s garantir que qualquer carregamento confiscado passasse primeiro sob sua cust\xF3dia oficial.","Mant\xE9m espi\xF5es entre estivadores eg\xEDpcios e capit\xE3es da Hisp\xE2nia, preferindo resolver impasses com contratos selados ou press\xF5es comerciais em vez de l\xE2minas.","Embora admire a ousadia de alguns membros da party, desconfia profundamente de quem questiona sua autoridade nas docas e n\xE3o hesitar\xE1 em fechar os portos caso seus interesses sejam amea\xE7ados."]},{id:"flavia-sulpicia",name:"Fl\xE1via Sulp\xEDcia",role:"\xC1ugure do Templo de Marte",image:"/src/assets/images/npc_flavia_sulpicia_1796082489458.jpg",relationships:{player1:"Neutra",player2:"Neutra",player3:"Amig\xE1vel"},description:["Guardi\xE3 dos press\xE1gios sagrados junto \xE0s colunatas do Campo de Marte, Fl\xE1via Sulp\xEDcia dedica os dias \xE0 leitura das chamas dos braseiros, do voo das aves e dos antigos livros sibilinos mantidos sob chave sacerdotal.","Antes mesmo do mensageiro cair nos degraus do Senado, ela j\xE1 havia alertado os tribunos sobre tr\xEAs \xE1guias envoltas em n\xE9voa vermelha. Suas palavras costumam soar enigm\xE1ticas, pois evita apontar culpados sem antes confirmar a vontade dos deuses.","Entregou ao grupo uma tabuinha de cera com tr\xEAs nomes riscados e pode decifrar inscri\xE7\xF5es arcaicas encontradas no santu\xE1rio submerso ao norte da fronteira.","Permanece observadora distante dos conflitos pol\xEDticos, guiada apenas pelos press\xE1gios que anunciam se Roma sobreviver\xE1 \xE0 conspira\xE7\xE3o atual."]},{id:"marco-sejano",name:"Marco \xC9lio Sejano",role:"Prefeito da Guarda Pretoriana",image:"/src/assets/images/npc_marco_sejano_1796082490906.jpg",relationships:{player1:"Hostil",player2:"Hostil",player3:"Neutra"},description:["Comandante implac\xE1vel das coortes aquarteladas pr\xF3ximas ao Palatino, Marco \xC9lio Sejano enxerga qualquer investiga\xE7\xE3o independente dentro da cidade como afronta direta \xE0 autoridade da Guarda Pretoriana.","Desde que o grupo ocultou o cilindro de bronze da Nona Legi\xE3o na noite das Kalendas de Mar\xE7o, suas patrulhas passaram a vigiar as casas seguras pr\xF3ximas ao Teatro de Marcelo e interceptar mensageiros ligados ao senador Val\xE9rio.","Frio, met\xF3dico e cercado por informantes em todas as tavernas da Subura, Sejano busca provas de trai\xE7\xE3o contra seus rivais no Senado para consolidar poder absoluto sobre a guarda da capital.","Qualquer encontro aberto com ele exige cautela extrema: uma \xFAnica contradi\xE7\xE3o diante de seus oficiais pode resultar em pris\xE3o imediata por sedi\xE7\xE3o."]},{id:"publio-crasso",name:"P\xFAblio Lic\xEDnio Crasso",role:"Tribuno da Fronteira do Reno",image:"/src/assets/images/npc_publio_crasso_1796082491380.jpg",relationships:{player1:"Hostil",player2:"Hostil",player3:"Hostil"},description:["Herdeiro ambicioso de uma casa equestre endividada, P\xFAblio Lic\xEDnio Crasso abandonou seu posto oficial na G\xE1lia Cisalpina para conduzir desvios secretos de armas legion\xE1rias e rel\xEDquias antigas rumo ao norte.","Os livros-raz\xE3o apreendidos nos armaz\xE9ns do Emporium ligam diretamente sua assinatura aos carregamentos trocados por ouro n\xE3o cunhado e \xE0s ordens em cera negra que dividiram a guarni\xE7\xE3o do Castrum Nono.","Arrogante e cercado por mercen\xE1rios recrutados fora do Imp\xE9rio, Crasso considera o grupo o \xFAnico obst\xE1culo restante entre seus planos no santu\xE1rio antigo e um acordo clandestino com emiss\xE1rios orientais.","Ap\xF3s a perda do cofre com os pergaminhos originais na n\xE9voa do bosque, jurou eliminar todos os integrantes da party antes que seus nomes cheguem ao plen\xE1rio em Roma."]}];function S(o){let a=(o||"").trim().toLowerCase();return a==="amig\xE1vel"||a==="amigavel"||a==="aliado"?"Amig\xE1vel":a==="hostil"||a==="inimigo"?"Hostil":"Neutra"}function x(o){return o==="Amig\xE1vel"?1:o==="Hostil"?-1:0}function j(o){let r=(x(o.player1)+x(o.player2)+x(o.player3))/3;return r>=.5?"Amig\xE1vel":r<=-.5?"Hostil":"Neutra"}function D(o,a){return o.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||`npc-${a+1}`}function I(o){return o.map((a,r)=>{let e=a.name?.trim()||`Personagem ${r+1}`,d=a.id?.trim()||D(e,r),s={player1:S(a.relationships?.player1),player2:S(a.relationships?.player2),player3:S(a.relationships?.player3)},t=(Array.isArray(a.description)?a.description:typeof a.description=="string"?a.description.split(/\n+/):[]).map(c=>c.trim()).filter(c=>c.length>0);return{id:d,name:e,role:a.role?.trim()||"",image:a.image?.trim()||"",relationships:s,partyRelationship:j(s),description:t}})}var O=[{id:"ulrich-baltazar",name:"Ulrich Baltazar",subtitle:"Caderno de Campanha"},{id:"aurelia-pazzi",name:"Aurelia Pazzi",subtitle:"Caderno de Campanha"}];var $=new Set(["script","style","iframe","object","embed","svg","math","noscript","template"]),w=new Set(["h1","h2","h3","h4","h5","h6","p","br","hr","strong","b","em","i","u","s","strike","del","ul","ol","li","blockquote","code","div"]),k=new Set(["strong","b","em","i","u","s","strike","del","code","br"]),G=/^<\/?(?:h[1-6]|p|ul|ol|li|blockquote|hr|div)(?:\s[^>]*)?\/?>/i,F=/^(#{1,6})\s+(.+?)\s*#*$/,V=/^(?:-\s*){3,}$|^(?:\*\s*){3,}$|^(?:_\s*){3,}$/,L=/^>\s?(.*)$/,_=/^([ \t]*)(?:([-*+])|(\d+[.)]))\s+(.*)$/;function b(o){return o.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}function P(o){let a=o.replace(/\r\n/g,`
+`).replace(/<!--[\s\S]*?-->/g,""),r="",e=0,d=0,s="",i=/<\/?([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^>]*)?\/?>/g,t;for(;(t=i.exec(a))!==null;){let c=t.index;d===0&&c>e&&(r+=a.slice(e,c));let u=t[0],n=u.startsWith("</"),l=t[1].toLowerCase();if($.has(l)){!n&&!u.endsWith("/>")?(d===0&&(s=l),l===s&&(d+=1)):n&&l===s&&d>0&&(d-=1,d===0&&(s="")),e=i.lastIndex;continue}d===0&&(r+=u),e=i.lastIndex}return d===0&&e<a.length&&(r+=a.slice(e)),r}function W(o){let a=o.toLowerCase();return a==="div"?"p":a==="h5"||a==="h6"?"h4":a}function Z(o){let a=P(o),r="",e=0,d=/<\/?([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^>]*)?\/?>/g,s;for(;(s=d.exec(a))!==null;){let i=s.index;i>e&&(r+=A(a.slice(e,i)));let c=s[0].startsWith("</"),u=s[1].toLowerCase();if(w.has(u)){let n=W(u);n==="br"||n==="hr"?c||(r+=`<${n}>`):c?r+=`</${n}>`:r+=`<${n}>`}e=d.lastIndex}return e<a.length&&(r+=A(a.slice(e))),r.trim()}function A(o){let a=[],r=d=>{let s=`\uE000${a.length}\uE001`;return a.push(d),s},e=o.replace(/\\([\\`*_{}[\]()#+\-.!~<>])/g,(d,s)=>r(b(s)));return e=e.replace(/`([^`\n]+?)`/g,(d,s)=>r(`<code>${b(s)}</code>`)),e=e.replace(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^>]*)?\/?>/g,(d,s,i)=>{let t=i.toLowerCase();if(!k.has(t))return"";let c=s==="/";return t==="br"?c?"":r("<br>"):r(c?`</${t}>`:`<${t}>`)}),e=e.replace(/\[([^\]\n]+)\]\(((?:[^()\s\n]|\([^()\s\n]*\))+)\)/gi,(d,s,i)=>{let t=i.trim(),c=C(b(s));if(!/^https?:\/\//i.test(t))return r(c);let u=b(t);return r(`<a href="${u}" target="_blank" rel="noopener noreferrer">${c}</a>`)}),e=C(b(e)),e.replace(/\uE000(\d+)\uE001/g,(d,s)=>a[Number(s)]??"")}function C(o){let a=o;return a=a.replace(/\*\*\*(?!\s)([^*\n]+?)(?<!\s)\*\*\*/g,"<strong><em>$1</em></strong>"),a=a.replace(/___(?!\s)([^_\n]+?)(?<!\s)___/g,"<strong><em>$1</em></strong>"),a=a.replace(/\*\*(?!\s)([^*\n]+?)(?<!\s)\*\*/g,"<strong>$1</strong>"),a=a.replace(/__(?!\s)([^_\n]+?)(?<!\s)__/g,"<strong>$1</strong>"),a=a.replace(/\*(?!\s)([^*\n]+?)(?<!\s)\*/g,"<em>$1</em>"),a=a.replace(/(^|[^\w])_(?!\s)([^_\n]+?)(?<!\s)_(?=[^\w]|$)/g,"$1<em>$2</em>"),a=a.replace(/~~(?!\s)([^~\n]+?)(?<!\s)~~/g,"<s>$1</s>"),a}function q(o){return _.test(o)}function E(o){return L.test(o.trim())}function R(o){let a=Array.isArray(o)?o.filter(n=>typeof n=="string"):typeof o=="string"?[o]:[];if(a.length===0)return"";let r=[];for(let n=0;n<a.length;n++){let l=P(a[n]);if(!l.trim())continue;let f=l.split(`
+`);if(r.length>0){let v=r[r.length-1],h=f[0],m=q(v)&&q(h),p=E(v)&&E(h);!m&&!p&&v!==""&&r.push("")}r.push(...f)}let e=[],d=[],s=[],i=[],t=()=>{if(d.length===0)return;let n=d.map(l=>A(l)).join("<br>");n.trim()&&e.push(`<p>${n}</p>`),d=[]},c=()=>{if(s.length===0)return;let n=R(s.join(`
+`));n&&e.push(`<blockquote>${n}</blockquote>`),s=[]},u=()=>{for(;i.length>0;){let n=i.pop();n.hasOpenLi&&e.push("</li>"),e.push(`</${n.type}>`)}};for(let n of r){let l=n.trim();if(!l){t(),c(),u();continue}if(G.test(l)){t(),c(),u();let m=Z(l);m&&e.push(m);continue}if(V.test(l)){t(),c(),u(),e.push("<hr>");continue}let f=F.exec(l);if(f){t(),c(),u();let m=Math.min(f[1].length,4);e.push(`<h${m}>${A(f[2])}</h${m}>`);continue}let v=L.exec(l);if(v){t(),u(),s.push(v[1]);continue}let h=_.exec(n);if(h){t(),c();let m=h[1].replace(/\t/g,"  ").length,p=h[2]?"ul":"ol",T=A(h[4]);if(i.length===0)e.push(`<${p}>`),i.push({type:p,indent:m,hasOpenLi:!1});else{let g=i[i.length-1];if(m>g.indent)g.hasOpenLi||(e.push("<li>"),g.hasOpenLi=!0),e.push(`<${p}>`),i.push({type:p,indent:m,hasOpenLi:!1});else{for(;i.length>1&&m<i[i.length-1].indent;){let N=i.pop();N.hasOpenLi&&e.push("</li>"),e.push(`</${N.type}>`)}g=i[i.length-1],g.type!==p&&m<=g.indent&&(g.hasOpenLi&&e.push("</li>"),e.push(`</${g.type}>`),i.pop(),e.push(`<${p}>`),i.push({type:p,indent:m,hasOpenLi:!1}))}}let z=i[i.length-1];z.hasOpenLi&&e.push("</li>"),e.push(`<li>${T}`),z.hasOpenLi=!0;continue}c(),u(),d.push(l)}return t(),c(),u(),e.join("")}function K(o){let a=typeof o=="string"?o.trim():"";return a?/^(https?:|data:|blob:|\.?\.\/)/i.test(a)?a:a.startsWith("/")?`.${a}`:`./${a}`:""}export{H as NPCS_LIST,O as PLAYER_NOTE_CHARACTERS,B as SESSION_DAYS,I as normalizeNpcEntries,y as normalizeSessionDays,R as renderRichContentHtml,K as resolveStaticAssetUrl};

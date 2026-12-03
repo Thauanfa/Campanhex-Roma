@@ -6,6 +6,7 @@ import {
   getAdjacentSessionDay,
   getSessionDayById,
   normalizeSessionDays,
+  normalizeSessionMarkdown,
 } from './sessionsData';
 
 test('SESSION_DAYS contains valid numbered session entries', () => {
@@ -69,4 +70,49 @@ test('getAdjacentSessionDay navigates cleanly and respects first/last boundaries
   assert.equal(fromLastNext.day, undefined);
   assert.equal(fromLastNext.hasPrev, true);
   assert.equal(fromLastNext.hasNext, false);
+});
+
+test('normalizeSessionMarkdown dedents pasted blocks, trims extra blank lines, and preserves nested list indentation', () => {
+  const normalized = normalizeSessionMarkdown(`
+
+      # Título da Sessão   
+
+
+      *   Item principal
+          *   Subitem recuado
+          *   Outro subitem   
+
+      Parágrafo final.
+
+  `);
+
+  assert.equal(
+    normalized,
+    [
+      '# Título da Sessão',
+      '',
+      '*   Item principal',
+      '    *   Subitem recuado',
+      '    *   Outro subitem',
+      '',
+      'Parágrafo final.',
+    ].join('\n'),
+  );
+});
+
+test('normalizeSessionDays accepts raw markdown content directly without needing paragraphs array', () => {
+  const days = normalizeSessionDays([
+    {
+      title: 'Dia 06/12',
+      content: `
+        ## Crônica
+        * Item A
+          * Subitem A1
+      `,
+    },
+  ]);
+
+  assert.equal(days[0].id, 'dia-1');
+  assert.ok(days[0].content?.includes('* Item A\n  * Subitem A1'));
+  assert.ok(days[0].paragraphs.length >= 1);
 });

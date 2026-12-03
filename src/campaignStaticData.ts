@@ -1,6 +1,7 @@
 export { SESSION_DAYS, normalizeSessionDays } from './sessionsData';
 export { NPCS_LIST, normalizeNpcEntries } from './npcsData';
 export { PLAYER_NOTE_CHARACTERS } from './playerNotesData';
+export { renderRichContentHtml } from './richContent';
 
 export function resolveStaticAssetUrl(rawPath: string): string {
   const trimmed = typeof rawPath === 'string' ? rawPath.trim() : '';

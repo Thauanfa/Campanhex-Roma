@@ -160,15 +160,15 @@
       </div>
     </main>
 
-    <!-- Janela modal responsiva: setas abaixo em telas pequenas e laterais em tablets/computadores -->
+    <!-- Janela modal responsiva: proporcional ao tamanho da tela e confortável para leitura -->
     <dialog
       id="session-modal"
-      class="session-dialog m-auto w-[min(92vw,960px)] h-[min(86dvh,560px)] p-0 text-[#2A211B] dark:text-[#F4EDE2]"
+      class="session-dialog m-auto w-[min(95vw,1200px)] h-[min(91dvh,880px)] p-0 text-[#2A211B] dark:text-[#F4EDE2]"
       aria-labelledby="modal-session-title"
     >
       <div
         id="session-modal-shell"
-        class="h-full grid grid-cols-2 grid-rows-[minmax(0,1fr)_auto] sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[minmax(0,1fr)] items-center gap-x-3 gap-y-3 sm:gap-6"
+        class="h-full grid grid-cols-2 grid-rows-[minmax(0,1fr)_auto] sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[minmax(0,1fr)] items-center gap-x-3 gap-y-3 sm:gap-5 lg:gap-6"
       >
         <button
           id="modal-prev-day"
@@ -193,7 +193,7 @@
         <div class="col-span-2 row-start-1 sm:col-span-1 sm:col-start-2 sm:row-start-1 min-w-0 min-h-0 h-full flex flex-col">
           <div class="parchment-modal-rod shrink-0" aria-hidden="true"></div>
 
-          <div class="parchment-modal-sheet flex-1 min-h-0 flex flex-col px-4 min-[380px]:px-5 sm:px-10 py-4 sm:py-8">
+          <div class="parchment-modal-sheet flex-1 min-h-0 flex flex-col px-4 min-[380px]:px-6 sm:px-9 lg:px-12 py-4 sm:py-6 lg:py-8">
             <div class="flex items-start justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-[#C7B494] dark:border-[#4E362F] shrink-0">
               <div class="space-y-1 min-w-0">
                 <h2
@@ -231,7 +231,7 @@
             <div
               id="modal-session-summary"
               tabindex="0"
-              class="session-scroll-area flex-1 min-h-0 overflow-y-auto pt-4 sm:pt-5 pr-2 sm:pr-3 space-y-3.5 sm:space-y-4"
+              class="session-scroll-area rich-note-content flex-1 min-h-0 overflow-y-auto pt-4 sm:pt-5 lg:pt-6 pr-2.5 sm:pr-4"
             ></div>
           </div>
 

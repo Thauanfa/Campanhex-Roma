@@ -374,14 +374,14 @@
   .h-\[2px\] {
     height: 2px;
   }
-  .h-\[min\(86dvh\,560px\)\] {
-    height: min(86dvh, 560px);
+  .h-\[min\(91dvh\,860px\)\] {
+    height: min(91dvh, 860px);
   }
-  .h-\[min\(88dvh\,640px\)\] {
-    height: min(88dvh, 640px);
+  .h-\[min\(91dvh\,880px\)\] {
+    height: min(91dvh, 880px);
   }
-  .h-\[min\(92dvh\,700px\)\] {
-    height: min(92dvh, 700px);
+  .h-\[min\(92dvh\,840px\)\] {
+    height: min(92dvh, 840px);
   }
   .h-full {
     height: 100%;
@@ -434,14 +434,14 @@
   .w-\[148px\] {
     width: 148px;
   }
-  .w-\[min\(92vw\,960px\)\] {
-    width: min(92vw, 960px);
+  .w-\[min\(95vw\,1160px\)\] {
+    width: min(95vw, 1160px);
   }
-  .w-\[min\(94vw\,920px\)\] {
-    width: min(94vw, 920px);
+  .w-\[min\(95vw\,1180px\)\] {
+    width: min(95vw, 1180px);
   }
-  .w-\[min\(94vw\,1060px\)\] {
-    width: min(94vw, 1060px);
+  .w-\[min\(95vw\,1200px\)\] {
+    width: min(95vw, 1200px);
   }
   .w-full {
     width: 100%;
@@ -830,6 +830,9 @@
   .pr-2 {
     padding-right: calc(var(--spacing) * 2);
   }
+  .pr-2\.5 {
+    padding-right: calc(var(--spacing) * 2.5);
+  }
   .pr-9 {
     padding-right: calc(var(--spacing) * 9);
   }
@@ -969,9 +972,6 @@
   }
   .whitespace-nowrap {
     white-space: nowrap;
-  }
-  .whitespace-pre-wrap {
-    white-space: pre-wrap;
   }
   .text-\[\#2A211B\] {
     color: #2A211B;
@@ -1157,9 +1157,6 @@
     .min-\[380px\]\:px-4 {
       padding-inline: calc(var(--spacing) * 4);
     }
-    .min-\[380px\]\:px-5 {
-      padding-inline: calc(var(--spacing) * 5);
-    }
     .min-\[380px\]\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
     }
@@ -1318,11 +1315,6 @@
       margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
       margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
     }
-    :where(.sm\:space-y-4 > :not(:last-child)) {
-      --tw-space-y-reverse: 0;
-      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
-      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
-    }
     :where(.sm\:space-y-6 > :not(:last-child)) {
       --tw-space-y-reverse: 0;
       margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
@@ -1362,6 +1354,9 @@
     .sm\:px-7 {
       padding-inline: calc(var(--spacing) * 7);
     }
+    .sm\:px-9 {
+      padding-inline: calc(var(--spacing) * 9);
+    }
     .sm\:px-10 {
       padding-inline: calc(var(--spacing) * 10);
     }
@@ -1373,9 +1368,6 @@
     }
     .sm\:py-6 {
       padding-block: calc(var(--spacing) * 6);
-    }
-    .sm\:py-7 {
-      padding-block: calc(var(--spacing) * 7);
     }
     .sm\:py-8 {
       padding-block: calc(var(--spacing) * 8);
@@ -1397,6 +1389,9 @@
     }
     .sm\:pr-3 {
       padding-right: calc(var(--spacing) * 3);
+    }
+    .sm\:pr-4 {
+      padding-right: calc(var(--spacing) * 4);
     }
     .sm\:pb-4 {
       padding-bottom: calc(var(--spacing) * 4);
@@ -1522,11 +1517,11 @@
     .lg\:grid-cols-5 {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
-    .lg\:grid-cols-\[292px_minmax\(0\,1fr\)\] {
-      grid-template-columns: 292px minmax(0,1fr);
+    .lg\:grid-cols-\[300px_minmax\(0\,1fr\)\] {
+      grid-template-columns: 300px minmax(0,1fr);
     }
-    .lg\:gap-9 {
-      gap: calc(var(--spacing) * 9);
+    .lg\:gap-6 {
+      gap: calc(var(--spacing) * 6);
     }
     .lg\:gap-10 {
       gap: calc(var(--spacing) * 10);
@@ -1545,17 +1540,26 @@
     .lg\:px-8 {
       padding-inline: calc(var(--spacing) * 8);
     }
+    .lg\:px-9 {
+      padding-inline: calc(var(--spacing) * 9);
+    }
     .lg\:px-12 {
       padding-inline: calc(var(--spacing) * 12);
     }
     .lg\:py-7 {
       padding-block: calc(var(--spacing) * 7);
     }
+    .lg\:py-8 {
+      padding-block: calc(var(--spacing) * 8);
+    }
     .lg\:py-14 {
       padding-block: calc(var(--spacing) * 14);
     }
     .lg\:py-20 {
       padding-block: calc(var(--spacing) * 20);
+    }
+    .lg\:pt-6 {
+      padding-top: calc(var(--spacing) * 6);
     }
     .lg\:text-4xl {
       font-size: var(--text-4xl);
@@ -2189,8 +2193,8 @@ dialog.session-dialog::backdrop {
   display: block;
 }
 .rich-note-content {
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  line-height: 1.78;
   color: #3a2f26;
   overflow-wrap: anywhere;
 }
@@ -2211,12 +2215,12 @@ dialog.session-dialog::backdrop {
 }
 .rich-note-content h1 {
   font-family: var(--font-display);
-  font-size: 1.625rem;
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.85rem);
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.3;
   color: #241b15;
-  margin-top: 1rem;
+  margin-top: 1.15rem;
   margin-bottom: 0.5rem;
 }
 .dark .rich-note-content h1 {
@@ -2224,12 +2228,12 @@ dialog.session-dialog::backdrop {
 }
 .rich-note-content h2 {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.475rem);
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.35;
   color: #2b2019;
-  margin-top: 0.875rem;
+  margin-top: 1.05rem;
   margin-bottom: 0.45rem;
 }
 .dark .rich-note-content h2 {
@@ -2237,22 +2241,35 @@ dialog.session-dialog::backdrop {
 }
 .rich-note-content h3 {
   font-family: var(--font-display);
-  font-size: 1.075rem;
+  font-size: clamp(1.03rem, 0.98rem + 0.25vw, 1.2rem);
   font-weight: 600;
   letter-spacing: 0.025em;
   line-height: 1.4;
   color: #6b2629;
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
   margin-bottom: 0.35rem;
 }
 .dark .rich-note-content h3 {
   color: #e2847d;
 }
+.rich-note-content h4 {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  color: #5c4938;
+  margin-top: 0.7rem;
+  margin-bottom: 0.3rem;
+}
+.dark .rich-note-content h4 {
+  color: #d4b5a6;
+}
 .rich-note-content > *:first-child {
   margin-top: 0;
 }
 .rich-note-content p {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
 }
 .rich-note-content p:last-child {
   margin-bottom: 0;
@@ -2264,23 +2281,65 @@ dialog.session-dialog::backdrop {
 .dark .rich-note-content strong, .dark .rich-note-content b {
   color: #faf4ea;
 }
+.rich-note-content em, .rich-note-content i {
+  font-style: italic;
+}
+.rich-note-content s, .rich-note-content del, .rich-note-content strike {
+  text-decoration: line-through;
+  opacity: 0.85;
+}
 .rich-note-content u {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
+.rich-note-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background-color: rgba(142, 46, 51, 0.1);
+  color: #6b2629;
+}
+.dark .rich-note-content code {
+  background-color: rgba(217, 91, 84, 0.16);
+  color: #f2b4ae;
+}
+.rich-note-content a {
+  color: #8e2e33;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dark .rich-note-content a {
+  color: #e2847d;
+}
 .rich-note-content ul, .rich-note-content ol {
-  margin: 0.55rem 0 0.75rem 1.35rem;
+  margin: 0.35rem 0 0.65rem 1.35rem;
   padding-left: 0.25rem;
 }
 .rich-note-content ul {
   list-style-type: disc;
 }
+.rich-note-content ul ul {
+  list-style-type: circle;
+  margin-top: 0.25rem;
+  margin-bottom: 0.3rem;
+}
+.rich-note-content ul ul ul {
+  list-style-type: square;
+}
+.rich-note-content li > ul, .rich-note-content li > ol {
+  margin-left: 1.4rem;
+}
+.rich-note-content ol ol, .rich-note-content ul ol, .rich-note-content ol ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.3rem;
+}
 .rich-note-content ol {
   list-style-type: decimal;
 }
 .rich-note-content li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.28rem;
 }
 .rich-note-content blockquote {
   margin: 0.75rem 0;
@@ -2288,6 +2347,14 @@ dialog.session-dialog::backdrop {
   border-top: 1px solid rgba(142, 46, 51, 0.28);
   border-bottom: 1px solid rgba(142, 46, 51, 0.28);
   font-style: italic;
+}
+.rich-note-content hr {
+  margin: 0.9rem 0;
+  border: 0;
+  border-top: 1px solid rgba(142, 46, 51, 0.28);
+}
+.dark .rich-note-content hr {
+  border-top-color: rgba(217, 91, 84, 0.32);
 }
 .note-toolbar-btn.is-active {
   background-color: rgba(142, 46, 51, 0.16);

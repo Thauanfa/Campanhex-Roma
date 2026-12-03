@@ -8,7 +8,7 @@
     "start": "tsx server.ts",
     "build": "npx @tailwindcss/cli -i src/styles.css -o public/styles.css --minify && npx esbuild src/firebaseComments.ts src/firebaseNotes.ts src/campaignStaticData.ts --bundle --format=esm --minify --outdir=public && tsc --noEmit",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/appInfo.test.ts src/campaignData.test.ts src/campaignStaticData.test.ts src/theme.test.ts src/cursorGlow.test.ts src/stardust.test.ts src/sessionsData.test.ts src/npcsData.test.ts src/npcCommentsData.test.ts src/playerNotesData.test.ts"
+    "test": "tsx --test src/appInfo.test.ts src/campaignData.test.ts src/campaignStaticData.test.ts src/richContent.test.ts src/theme.test.ts src/cursorGlow.test.ts src/stardust.test.ts src/sessionsData.test.ts src/npcsData.test.ts src/npcCommentsData.test.ts src/playerNotesData.test.ts"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",

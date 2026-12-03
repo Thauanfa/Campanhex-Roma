@@ -4,6 +4,7 @@
 import {
   NPCS_LIST,
   normalizeNpcEntries,
+  renderRichContentHtml,
   resolveStaticAssetUrl,
 } from './campaignStaticData.js';
 import {
@@ -127,17 +128,25 @@ function renderCommentText(content) {
 
   const trimmed = typeof content === 'string' ? content.trim() : '';
   if (trimmed.length > 0) {
-    textEl.textContent = content;
+    textEl.innerHTML = renderRichContentHtml(content);
     textEl.classList.remove(
       'text-[#756C68]',
       'dark:text-[#968A84]',
       'italic',
     );
-    textEl.classList.add('text-[#3F3A3A]', 'dark:text-[#D9D1C9]');
+    textEl.classList.add(
+      'rich-note-content',
+      'text-[#3F3A3A]',
+      'dark:text-[#D9D1C9]',
+    );
   } else {
     textEl.textContent =
       'Nenhum comentário registrado. Clique no lápis para escrever notas sobre este personagem.';
-    textEl.classList.remove('text-[#3F3A3A]', 'dark:text-[#D9D1C9]');
+    textEl.classList.remove(
+      'rich-note-content',
+      'text-[#3F3A3A]',
+      'dark:text-[#D9D1C9]',
+    );
     textEl.classList.add('text-[#756C68]', 'dark:text-[#968A84]', 'italic');
   }
 }

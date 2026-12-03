@@ -623,10 +623,10 @@ dialog.session-dialog::backdrop {
   display: block;
 }
 
-/* Conteúdo formatado e editor da página Anotações */
+/* Conteúdo formatado e editor da página Anotações e Sessões */
 .rich-note-content {
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  line-height: 1.78;
   color: #3a2f26;
   overflow-wrap: anywhere;
 }
@@ -652,12 +652,12 @@ dialog.session-dialog::backdrop {
 
 .rich-note-content h1 {
   font-family: var(--font-display);
-  font-size: 1.625rem;
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.85rem);
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.3;
   color: #241b15;
-  margin-top: 1rem;
+  margin-top: 1.15rem;
   margin-bottom: 0.5rem;
 }
 
@@ -667,12 +667,12 @@ dialog.session-dialog::backdrop {
 
 .rich-note-content h2 {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.475rem);
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.35;
   color: #2b2019;
-  margin-top: 0.875rem;
+  margin-top: 1.05rem;
   margin-bottom: 0.45rem;
 }
 
@@ -682,12 +682,12 @@ dialog.session-dialog::backdrop {
 
 .rich-note-content h3 {
   font-family: var(--font-display);
-  font-size: 1.075rem;
+  font-size: clamp(1.03rem, 0.98rem + 0.25vw, 1.2rem);
   font-weight: 600;
   letter-spacing: 0.025em;
   line-height: 1.4;
   color: #6b2629;
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
   margin-bottom: 0.35rem;
 }
 
@@ -695,12 +695,27 @@ dialog.session-dialog::backdrop {
   color: #e2847d;
 }
 
+.rich-note-content h4 {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  color: #5c4938;
+  margin-top: 0.7rem;
+  margin-bottom: 0.3rem;
+}
+
+.dark .rich-note-content h4 {
+  color: #d4b5a6;
+}
+
 .rich-note-content > *:first-child {
   margin-top: 0;
 }
 
 .rich-note-content p {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
 }
 
 .rich-note-content p:last-child {
@@ -718,15 +733,51 @@ dialog.session-dialog::backdrop {
   color: #faf4ea;
 }
 
+.rich-note-content em,
+.rich-note-content i {
+  font-style: italic;
+}
+
+.rich-note-content s,
+.rich-note-content del,
+.rich-note-content strike {
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
 .rich-note-content u {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
+.rich-note-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background-color: rgba(142, 46, 51, 0.1);
+  color: #6b2629;
+}
+
+.dark .rich-note-content code {
+  background-color: rgba(217, 91, 84, 0.16);
+  color: #f2b4ae;
+}
+
+.rich-note-content a {
+  color: #8e2e33;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .rich-note-content a {
+  color: #e2847d;
+}
+
 .rich-note-content ul,
 .rich-note-content ol {
-  margin: 0.55rem 0 0.75rem 1.35rem;
+  margin: 0.35rem 0 0.65rem 1.35rem;
   padding-left: 0.25rem;
 }
 
@@ -734,12 +785,34 @@ dialog.session-dialog::backdrop {
   list-style-type: disc;
 }
 
+.rich-note-content ul ul {
+  list-style-type: circle;
+  margin-top: 0.25rem;
+  margin-bottom: 0.3rem;
+}
+
+.rich-note-content ul ul ul {
+  list-style-type: square;
+}
+
+.rich-note-content li > ul,
+.rich-note-content li > ol {
+  margin-left: 1.4rem;
+}
+
+.rich-note-content ol ol,
+.rich-note-content ul ol,
+.rich-note-content ol ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.3rem;
+}
+
 .rich-note-content ol {
   list-style-type: decimal;
 }
 
 .rich-note-content li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.28rem;
 }
 
 .rich-note-content blockquote {
@@ -748,6 +821,16 @@ dialog.session-dialog::backdrop {
   border-top: 1px solid rgba(142, 46, 51, 0.28);
   border-bottom: 1px solid rgba(142, 46, 51, 0.28);
   font-style: italic;
+}
+
+.rich-note-content hr {
+  margin: 0.9rem 0;
+  border: 0;
+  border-top: 1px solid rgba(142, 46, 51, 0.28);
+}
+
+.dark .rich-note-content hr {
+  border-top-color: rgba(217, 91, 84, 0.32);
 }
 
 .note-toolbar-btn.is-active {

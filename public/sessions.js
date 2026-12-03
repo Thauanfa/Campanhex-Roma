@@ -1,7 +1,11 @@
 // Fonte única dos pergaminhos: edite `SESSION_DAYS` em `src/sessionsData.ts`.
 // Qualquer novo item adicionado lá será renderizado automaticamente em linhas de 5.
 
-import { SESSION_DAYS, normalizeSessionDays } from './campaignStaticData.js';
+import {
+  SESSION_DAYS,
+  normalizeSessionDays,
+  renderRichContentHtml,
+} from './campaignStaticData.js';
 
 let sessionDays = normalizeSessionDays(SESSION_DAYS);
 let currentDayIndex = -1;
@@ -85,12 +89,7 @@ function populateModalDay(index) {
   currentDayIndex = index;
   titleEl.textContent = day.title;
   metaEl.textContent = `${day.romanDate} · ${day.chapterTitle} · ${day.location}`;
-  summaryEl.innerHTML = day.paragraphs
-    .map(
-      (p) =>
-        `<p class="text-sm sm:text-[15px] text-[#3F3A3A] dark:text-[#D9D1C9] leading-[1.75]">${escapeHtml(p)}</p>`,
-    )
-    .join('');
+  summaryEl.innerHTML = renderRichContentHtml(day.content || day.paragraphs);
 
   summaryEl.scrollTop = 0;
   updateModalNavButtons();
