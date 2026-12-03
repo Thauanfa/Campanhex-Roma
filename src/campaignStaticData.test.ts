@@ -23,7 +23,8 @@ test('resolveStaticAssetUrl converts root-relative paths to relative paths for G
 });
 
 test('campaignStaticData exports normalized static campaign collections', () => {
-  assert.equal(normalizeSessionDays(SESSION_DAYS).length, 10);
-  assert.equal(normalizeNpcEntries(NPCS_LIST).length, 6);
+  assert.equal(normalizeSessionDays(SESSION_DAYS).length, SESSION_DAYS.length);
+  assert.ok(SESSION_DAYS.length >= 1);
+  assert.equal(normalizeNpcEntries(NPCS_LIST).length, NPCS_LIST.length);
   assert.equal(PLAYER_NOTE_CHARACTERS.length, 2);
 });

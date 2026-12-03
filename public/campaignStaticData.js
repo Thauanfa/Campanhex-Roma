@@ -1,1 +1,231 @@
-var p=[{id:"dia-1",dayNumber:1,title:"Dia 1",romanDate:"Kalendas Martias",chapterTitle:"O Mensageiro da IX Legi\xE3o",location:"F\xF3rum Romano \xB7 C\xFAria Host\xEDlia",paragraphs:["Ao amanhecer das Kalendas de Mar\xE7o, o grupo escoltou o senador Caio Val\xE9rio at\xE9 os p\xF3rticos da C\xFAria Host\xEDlia. Antes que a sess\xE3o plen\xE1ria come\xE7asse, um estafeta coberto de lama rompeu o cord\xE3o de lictores e tombou nos degraus de m\xE1rmore.","Entre suas vestes havia um cilindro de bronze com o selo rompido da Nona Legi\xE3o e mapas parciais da fronteira norte. Os personagens ocultaram o documento da Guarda Pretoriana e combinaram uma reuni\xE3o discreta antes da quarta vig\xEDlia.","Ao cair da noite, as pistas apontavam para um armaz\xE9m clandestino no porto fluvial do Emporium, onde mercadores de \xD3stia trocavam suprimentos militares por ouro n\xE3o cunhado.","Durante a inspe\xE7\xE3o final do cais, batedores desconhecidos tentaram incendiar as docas para apagar os registros de carga. O grupo conseguiu salvar metade dos manifestos e capturar um guia local disposto a falar em troca de salvo-conduto."]},{id:"dia-2",dayNumber:2,title:"Dia 2",romanDate:"IV Nonas Martias",chapterTitle:"Os Armaz\xE9ns do Emporium",location:"Margens do Tibre \xB7 Emporium",paragraphs:["Com o guia capturado na noite anterior, os aventureiros infiltraram-se nos dep\xF3sitos de \xE2nforas pr\xF3ximos ao Aventino. Caixas etiquetadas como azeite da Hisp\xE2nia escondiam gl\xE1dios e escudos rec\xE9m-forjados.","Uma breve escaramu\xE7a contra mercen\xE1rios contratados revelou que um escriba grego mantinha os livros-raz\xE3o de toda a opera\xE7\xE3o em uma sala trancada sob as vigas de carvalho.","Os registros recuperados ligavam o carregamento diretamente a tr\xEAs tribunos ausentes de seus postos na G\xE1lia Cisalpina."]},{id:"dia-3",dayNumber:3,title:"Dia 3",romanDate:"Pridie Nonas Martias",chapterTitle:"Audi\xEAncia nas Termas",location:"Campo de Marte \xB7 Termas de Agripa",paragraphs:["Sob o vapor constante do cald\xE1rio, onde armas s\xE3o proibidas e sussurros se perdem no eco da \xE1gua, o grupo apresentou parte das provas ao senador Caio Val\xE9rio e \xE0 procuradora L\xEDvia Aur\xE9lia.","Val\xE9rio reconheceu o estilo caligr\xE1fico das ordens falsificadas e alertou que levar o caso diretamente ao Senado desencadearia uma retalia\xE7\xE3o imediata das fam\xEDlias aliadas ao comando do Reno.","L\xEDvia Aur\xE9lia concordou em liberar salvo-condutos navais e cavalos de muda pela Via Flaminia, exigindo em troca que qualquer carregamento ligado aos portos de \xD3stia fosse entregue sob sua cust\xF3dia direta.","Ao deixar as termas, uma sacerdotisa do Templo de Marte abordou o grupo na colunata externa, entregando uma tabuinha de cera com tr\xEAs nomes riscados e o aviso de que os corvos n\xE3o sobrevoavam mais o vale do norte.","A discuss\xE3o estendeu-se at\xE9 o toque da \xFAltima vig\xEDlia na casa segura pr\xF3xima ao Teatro de Marcelo, onde cada membro definiu suprimentos, escolta e senhas de contato antes da partida para fora das muralhas."]},{id:"dia-4",dayNumber:4,title:"Dia 4",romanDate:"Idos Martias",chapterTitle:"Partida pela Via Flaminia",location:"Porta Fontinalis \xB7 Via Flaminia",paragraphs:["Antes que os port\xF5es da cidade abrissem para as caravanas de gr\xE3os, os personagens cruzaram o arco norte montados em cavalos de posta imperial.","Na segunda esta\xE7\xE3o de muda, encontraram sinais de passagem apressada de uma patrulha pretoriana que seguia exatamente o mesmo trajeto com doze horas de vantagem.","Uma emboscada preparada entre as rochas de basalto foi desarmada gra\xE7as \xE0 vig\xEDlia atenta da batedora do grupo."]},{id:"dia-5",dayNumber:5,title:"Dia 5",romanDate:"X Kalendas Aprilis",chapterTitle:"A Ponte Quebrada",location:"Vale do Nera \xB7 Narnia",paragraphs:["As chuvas da primavera transformaram o rio Nera em uma torrente barrenta, e os pilares antigos da ponte haviam sido parcialmente sabotados.","Os jogadores negociaram a travessia em balsas improvisadas com barqueiros locais enquanto mantinham dist\xE2ncia de espi\xF5es disfar\xE7ados entre peregrinos.","Do outro lado da margem, um marco mili\xE1rio trazia uma inscri\xE7\xE3o recente feita a ponta de adaga indicando o ponto de encontro do centuri\xE3o Varo."]},{id:"dia-6",dayNumber:6,title:"Dia 6",romanDate:"Kalendas Aprilis",chapterTitle:"O Forte Silencioso",location:"Fronteira Cisalpina \xB7 Castrum Nono",paragraphs:["Ao alcan\xE7ar a pali\xE7ada de madeira do posto avan\xE7ado, o grupo encontrou port\xF5es abertos, tochas apagadas e nenhum sentinela nas torres de canto.","No principia central, o centuri\xE3o D\xE9cimo L\xFAcio Varo resistia ferido com sete legion\xE1rios leais, defendendo a caixa-forte onde ficava a \xE1guia da companhia.","Os her\xF3is ajudaram a selar o port\xE3o sul e descobriram que metade da guarni\xE7\xE3o havia marchado para a floresta seguindo ordens seladas em cera negra."]},{id:"dia-7",dayNumber:7,title:"Dia 7",romanDate:"Nonas Aprilis",chapterTitle:"Rastros na N\xE9voa",location:"Bosque de Teut\xF4nia \xB7 Al\xE9m do Limes",paragraphs:["Guiados por dois exploradores sobreviventes, os personagens deixaram as estradas cal\xE7adas e adentraram as trilhas \xFAmidas al\xE9m da fronteira oficial.","Restos de fogueiras frias e escudos abandonados marcaram o caminho de uma coluna dividida em duas dire\xE7\xF5es distintas.","Ao anoitecer, o grupo resgatou um porta-estandarte preso em uma ravina que revelou o local de um antigo santu\xE1rio de pedra."]},{id:"dia-8",dayNumber:8,title:"Dia 8",romanDate:"Idos Aprilis",chapterTitle:"O Altar Submerso",location:"Ru\xEDnas do Santu\xE1rio Antigo",paragraphs:["Sob colunas quebradas cobertas de musgo, os desertores realizavam uma troca secreta de rel\xEDquias com emiss\xE1rios vindos das prov\xEDncias orientais.","Em vez de ataque frontal, o grupo utilizou a n\xE9voa espessa para isolar os comandantes rebeldes e recuperar o cofre com os pergaminhos originais.","Um deslizamento parcial inundou a c\xE2mara inferior, for\xE7ando uma retirada r\xE1pida antes da chegada da mar\xE9 noturna."]},{id:"dia-9",dayNumber:9,title:"Dia 9",romanDate:"Kalendas Maias",chapterTitle:"Retorno ao Acampamento",location:"Castrum Nono \xB7 Via Flaminia",paragraphs:["Com o cofre recuperado e os oficiais rebeldes sob escolta, a pequena coluna retornou ao forte antes do amanhecer.","O centuri\xE3o Varo reorganizou a guarni\xE7\xE3o restante e redigiu um relat\xF3rio selado em dobro para ser entregue pessoalmente em Roma.","Naquela noite, Fl\xE1via Sulp\xEDcia leu os press\xE1gios das brasas e advertiu que o verdadeiro mandante j\xE1 aguardava not\xEDcias dentro do Palatino."]},{id:"dia-10",dayNumber:10,title:"Dia 10",romanDate:"Nonas Maias",chapterTitle:"As Portas de Roma",location:"Monte Palatino \xB7 V\xE9spera do Plen\xE1rio",paragraphs:["De volta \xE0 capital sob chuva fina, o grupo entrou discretamente pelos aquedutos pr\xF3ximos \xE0 Porta Capena para evitar os olhares da guarda na avenida principal.","As provas reunidas ao longo das \xFAltimas semanas agora comp\xF5em um dossi\xEA completo capaz de abalar duas grandes casas senatoriais.","A pr\xF3xima sess\xE3o decidir\xE1 quem ter\xE1 direito \xE0 palavra quando as portas da C\xFAria se abrirem ao nascer do sol."]}];function m(e){return e.map((a,o)=>{let r=typeof a.dayNumber=="number"&&Number.isFinite(a.dayNumber)?a.dayNumber:o+1,i=a.title?.trim()||`Dia ${r}`;return{id:a.id?.trim()||`dia-${r}`,dayNumber:r,title:i,romanDate:a.romanDate?.trim()||`Dia ${r}`,chapterTitle:a.chapterTitle?.trim()||"Registro da Sess\xE3o",location:a.location?.trim()||"Roma",paragraphs:Array.isArray(a.paragraphs)?a.paragraphs.filter(t=>typeof t=="string"&&t.trim().length>0):[]}})}var u=[{id:"caio-valerio",name:"Caio Val\xE9rio M\xE1ximo",role:"Senador \xB7 Fac\xE7\xE3o Conservadora",image:"/src/assets/images/npc_caio_valerio_1796082487973.jpg",relationships:{player1:"Amig\xE1vel",player2:"Amig\xE1vel",player3:"Neutra"},description:["Patr\xEDcio veterano de linhagem antiga no Monte Palatino, Caio Val\xE9rio ocupa cadeira na C\xFAria Host\xEDlia h\xE1 quase tr\xEAs d\xE9cadas. Embora evite confrontos abertos no plen\xE1rio, controla uma discreta rede de escribas, clientes e mensageiros particulares dentro das muralhas de Roma.","Foi ele quem confiou ao grupo os primeiros salvo-condutos para investigar o desaparecimento dos suprimentos da Nona Legi\xE3o. Val\xE9rio teme que o esc\xE2ndalo desencadeie uma nova guerra civil entre as casas ligadas ao comando do Reno.","Em reuni\xF5es reservadas nas termas ou em sua biblioteca particular, mant\xE9m postura solene e calculista, oferecendo recursos financeiros e acesso aos arquivos senatoriais em troca de absoluto sigilo sobre o envolvimento de sua fam\xEDlia.","Caso descubram que seu sobrinho aparece nos manifestos apreendidos no Emporium, sua lealdade poder\xE1 ser testada entre a preserva\xE7\xE3o da Rep\xFAblica e a honra de seu pr\xF3prio sangue."]},{id:"decimo-varo",name:"D\xE9cimo L\xFAcio Varo",role:"Centuri\xE3o da Legio IX",image:"/src/assets/images/npc_decimo_varo_1796082489521.jpg",relationships:{player1:"Amig\xE1vel",player2:"Amig\xE1vel",player3:"Amig\xE1vel"},description:["Forjado em vinte anos de servi\xE7o pelas fronteiras da G\xE1lia e da Germ\xE2nia, D\xE9cimo L\xFAcio Varo carrega no rosto e na armadura as marcas de quem sempre marchou na vanguarda da primeira coorte. Fala pouco, mede aliados pelos atos em combate e despreza intrigas palacianas.","Quando metade de sua guarni\xE7\xE3o desapareceu sob ordens falsificadas de cera negra, Varo resistiu com sete legion\xE1rios leais dentro do Castrum Nono at\xE9 a chegada dos aventureiros pela Via Flaminia.","Reconhece o grupo como irm\xE3os de armas e compartilha sem reservas mapas militares atualizados, senhas de acampamento e informa\xE7\xF5es sobre o tr\xE1fico de armas que alimenta os rebeldes al\xE9m do limes.","Seu \xFAnico objetivo declarado \xE9 recuperar a \xE1guia desaparecida da companhia e levar os traidores diante da lei marcial antes da chegada do inverno."]},{id:"livia-aurelia",name:"L\xEDvia Aur\xE9lia",role:"Procuradora Naval de \xD3stia",image:"/src/assets/images/npc_livia_aurelia_1796082489020.jpg",relationships:{player1:"Amig\xE1vel",player2:"Neutra",player3:"Hostil"},description:["Respons\xE1vel pelos registros portu\xE1rios de gr\xE3os, ferro e tributos que abastecem a capital a partir do Mare Nostrum, L\xEDvia Aur\xE9lia conhece cada navio mercante que atraca entre \xD3stia e o Emporium fluvial.","Sua alian\xE7a com o grupo \xE9 estritamente transacional: liberou cavalos de posta e documentos navais apenas ap\xF3s garantir que qualquer carregamento confiscado passasse primeiro sob sua cust\xF3dia oficial.","Mant\xE9m espi\xF5es entre estivadores eg\xEDpcios e capit\xE3es da Hisp\xE2nia, preferindo resolver impasses com contratos selados ou press\xF5es comerciais em vez de l\xE2minas.","Embora admire a ousadia de alguns membros da party, desconfia profundamente de quem questiona sua autoridade nas docas e n\xE3o hesitar\xE1 em fechar os portos caso seus interesses sejam amea\xE7ados."]},{id:"flavia-sulpicia",name:"Fl\xE1via Sulp\xEDcia",role:"\xC1ugure do Templo de Marte",image:"/src/assets/images/npc_flavia_sulpicia_1796082489458.jpg",relationships:{player1:"Neutra",player2:"Neutra",player3:"Amig\xE1vel"},description:["Guardi\xE3 dos press\xE1gios sagrados junto \xE0s colunatas do Campo de Marte, Fl\xE1via Sulp\xEDcia dedica os dias \xE0 leitura das chamas dos braseiros, do voo das aves e dos antigos livros sibilinos mantidos sob chave sacerdotal.","Antes mesmo do mensageiro cair nos degraus do Senado, ela j\xE1 havia alertado os tribunos sobre tr\xEAs \xE1guias envoltas em n\xE9voa vermelha. Suas palavras costumam soar enigm\xE1ticas, pois evita apontar culpados sem antes confirmar a vontade dos deuses.","Entregou ao grupo uma tabuinha de cera com tr\xEAs nomes riscados e pode decifrar inscri\xE7\xF5es arcaicas encontradas no santu\xE1rio submerso ao norte da fronteira.","Permanece observadora distante dos conflitos pol\xEDticos, guiada apenas pelos press\xE1gios que anunciam se Roma sobreviver\xE1 \xE0 conspira\xE7\xE3o atual."]},{id:"marco-sejano",name:"Marco \xC9lio Sejano",role:"Prefeito da Guarda Pretoriana",image:"/src/assets/images/npc_marco_sejano_1796082490906.jpg",relationships:{player1:"Hostil",player2:"Hostil",player3:"Neutra"},description:["Comandante implac\xE1vel das coortes aquarteladas pr\xF3ximas ao Palatino, Marco \xC9lio Sejano enxerga qualquer investiga\xE7\xE3o independente dentro da cidade como afronta direta \xE0 autoridade da Guarda Pretoriana.","Desde que o grupo ocultou o cilindro de bronze da Nona Legi\xE3o na noite das Kalendas de Mar\xE7o, suas patrulhas passaram a vigiar as casas seguras pr\xF3ximas ao Teatro de Marcelo e interceptar mensageiros ligados ao senador Val\xE9rio.","Frio, met\xF3dico e cercado por informantes em todas as tavernas da Subura, Sejano busca provas de trai\xE7\xE3o contra seus rivais no Senado para consolidar poder absoluto sobre a guarda da capital.","Qualquer encontro aberto com ele exige cautela extrema: uma \xFAnica contradi\xE7\xE3o diante de seus oficiais pode resultar em pris\xE3o imediata por sedi\xE7\xE3o."]},{id:"publio-crasso",name:"P\xFAblio Lic\xEDnio Crasso",role:"Tribuno da Fronteira do Reno",image:"/src/assets/images/npc_publio_crasso_1796082491380.jpg",relationships:{player1:"Hostil",player2:"Hostil",player3:"Hostil"},description:["Herdeiro ambicioso de uma casa equestre endividada, P\xFAblio Lic\xEDnio Crasso abandonou seu posto oficial na G\xE1lia Cisalpina para conduzir desvios secretos de armas legion\xE1rias e rel\xEDquias antigas rumo ao norte.","Os livros-raz\xE3o apreendidos nos armaz\xE9ns do Emporium ligam diretamente sua assinatura aos carregamentos trocados por ouro n\xE3o cunhado e \xE0s ordens em cera negra que dividiram a guarni\xE7\xE3o do Castrum Nono.","Arrogante e cercado por mercen\xE1rios recrutados fora do Imp\xE9rio, Crasso considera o grupo o \xFAnico obst\xE1culo restante entre seus planos no santu\xE1rio antigo e um acordo clandestino com emiss\xE1rios orientais.","Ap\xF3s a perda do cofre com os pergaminhos originais na n\xE9voa do bosque, jurou eliminar todos os integrantes da party antes que seus nomes cheguem ao plen\xE1rio em Roma."]}];function d(e){let a=(e||"").trim().toLowerCase();return a==="amig\xE1vel"||a==="amigavel"||a==="aliado"?"Amig\xE1vel":a==="hostil"||a==="inimigo"?"Hostil":"Neutra"}function c(e){return e==="Amig\xE1vel"?1:e==="Hostil"?-1:0}function g(e){let o=(c(e.player1)+c(e.player2)+c(e.player3))/3;return o>=.5?"Amig\xE1vel":o<=-.5?"Hostil":"Neutra"}function f(e,a){return e.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||`npc-${a+1}`}function h(e){return e.map((a,o)=>{let r=a.name?.trim()||`Personagem ${o+1}`,i=a.id?.trim()||f(r,o),s={player1:d(a.relationships?.player1),player2:d(a.relationships?.player2),player3:d(a.relationships?.player3)},l=(Array.isArray(a.description)?a.description:typeof a.description=="string"?a.description.split(/\n+/):[]).map(n=>n.trim()).filter(n=>n.length>0);return{id:i,name:r,role:a.role?.trim()||"",image:a.image?.trim()||"",relationships:s,partyRelationship:g(s),description:l}})}var v=[{id:"ulrich-baltazar",name:"Ulrich Baltazar",subtitle:"Caderno de Campanha"},{id:"aurelia-pazzi",name:"Aurelia Pazzi",subtitle:"Caderno de Campanha"}];function A(e){let a=typeof e=="string"?e.trim():"";return a?/^(https?:|data:|blob:|\.?\.\/)/i.test(a)?a:a.startsWith("/")?`.${a}`:`./${a}`:""}export{u as NPCS_LIST,v as PLAYER_NOTE_CHARACTERS,p as SESSION_DAYS,h as normalizeNpcEntries,m as normalizeSessionDays,A as resolveStaticAssetUrl};
+// src/sessionsData.ts
+var SESSION_DAYS = [
+  {
+    id: "29/11/2026",
+    dayNumber: 1,
+    title: "Dia 29/11",
+    romanDate: "Final de Maio",
+    chapterTitle: "Espinha de Baal-Hammon",
+    location: "Sul de Cartago \xB7 Espinha de Baal-Hammon",
+    paragraphs: [
+      "# \u{1F4DC} Resumo da Sess\xE3o: A Travessia da Espinha de Baal",
+      "### \u26FA A Comitiva (NPCs Contratados)",
+      "O mestre estabeleceu as mec\xE2nicas da comitiva no in\xEDcio da sess\xE3o:",
+      '-  **O Guia (Amastan, "O Mordido"):** Concede vantagem em testes de Sobreviv\xEAncia e Natureza para navega\xE7\xE3o, impede que o grupo seja surpreendido e pode garantir sucesso autom\xE1tico em um perigo ambiental (em troca de ficar ferido ou exausto).',
+      "-  **3 Ajudantes de Acampamento:**",
+      "-   **Mago, o Cozinheiro** (50 anos, baixinho, careca e barrigudo).",
+      "-   **Rufus, o Mudo** (30 anos, gigante gentil de quase 2m de altura, teve a l\xEDngua cortada).",
+      "-   **Safi** (16 anos, nativa de olhos cor de mel, empolgada com aventuras).",
+      '-   *B\xF4nus dos Ajudantes:* Enquanto a maioria estiver viva, anulam o *debuff* da regi\xE3o que dificulta o descanso, cuidam dos turnos de vigia noturna e servem como "mochilas vivas" em combate (entregam itens usando a\xE7\xE3o b\xF4nus/livre).',
+      "-  **2 Soldados (Ex-legion\xE1rios):**",
+      '-   **D\xE9cimus, "O Muralha"**.',
+      '-   **Varro, "O Vesgo"** (ironicamente \xF3timo com arco e dardos).',
+      '-   *B\xF4nus dos Soldados:* \xDAteis apenas em combate para atacar ou "tancar" ataques pelos jogadores.'
+    ]
+  }
+];
+function normalizeSessionDays(entries) {
+  return entries.map((entry, index) => {
+    const dayNumber = typeof entry.dayNumber === "number" && Number.isFinite(entry.dayNumber) ? entry.dayNumber : index + 1;
+    const title = entry.title?.trim() || `Dia ${dayNumber}`;
+    const id = entry.id?.trim() || `dia-${dayNumber}`;
+    return {
+      id,
+      dayNumber,
+      title,
+      romanDate: entry.romanDate?.trim() || `Dia ${dayNumber}`,
+      chapterTitle: entry.chapterTitle?.trim() || "Registro da Sess\xE3o",
+      location: entry.location?.trim() || "Roma",
+      paragraphs: Array.isArray(entry.paragraphs) ? entry.paragraphs.filter((p) => typeof p === "string" && p.trim().length > 0) : []
+    };
+  });
+}
+
+// src/npcsData.ts
+var NPCS_LIST = [
+  {
+    id: "caio-valerio",
+    name: "Caio Val\xE9rio M\xE1ximo",
+    role: "Senador \xB7 Fac\xE7\xE3o Conservadora",
+    image: "/src/assets/images/npc_caio_valerio_1796082487973.jpg",
+    relationships: {
+      player1: "Amig\xE1vel",
+      player2: "Amig\xE1vel",
+      player3: "Neutra"
+    },
+    description: [
+      "Patr\xEDcio veterano de linhagem antiga no Monte Palatino, Caio Val\xE9rio ocupa cadeira na C\xFAria Host\xEDlia h\xE1 quase tr\xEAs d\xE9cadas. Embora evite confrontos abertos no plen\xE1rio, controla uma discreta rede de escribas, clientes e mensageiros particulares dentro das muralhas de Roma.",
+      "Foi ele quem confiou ao grupo os primeiros salvo-condutos para investigar o desaparecimento dos suprimentos da Nona Legi\xE3o. Val\xE9rio teme que o esc\xE2ndalo desencadeie uma nova guerra civil entre as casas ligadas ao comando do Reno.",
+      "Em reuni\xF5es reservadas nas termas ou em sua biblioteca particular, mant\xE9m postura solene e calculista, oferecendo recursos financeiros e acesso aos arquivos senatoriais em troca de absoluto sigilo sobre o envolvimento de sua fam\xEDlia.",
+      "Caso descubram que seu sobrinho aparece nos manifestos apreendidos no Emporium, sua lealdade poder\xE1 ser testada entre a preserva\xE7\xE3o da Rep\xFAblica e a honra de seu pr\xF3prio sangue."
+    ]
+  },
+  {
+    id: "decimo-varo",
+    name: "D\xE9cimo L\xFAcio Varo",
+    role: "Centuri\xE3o da Legio IX",
+    image: "/src/assets/images/npc_decimo_varo_1796082489521.jpg",
+    relationships: {
+      player1: "Amig\xE1vel",
+      player2: "Amig\xE1vel",
+      player3: "Amig\xE1vel"
+    },
+    description: [
+      "Forjado em vinte anos de servi\xE7o pelas fronteiras da G\xE1lia e da Germ\xE2nia, D\xE9cimo L\xFAcio Varo carrega no rosto e na armadura as marcas de quem sempre marchou na vanguarda da primeira coorte. Fala pouco, mede aliados pelos atos em combate e despreza intrigas palacianas.",
+      "Quando metade de sua guarni\xE7\xE3o desapareceu sob ordens falsificadas de cera negra, Varo resistiu com sete legion\xE1rios leais dentro do Castrum Nono at\xE9 a chegada dos aventureiros pela Via Flaminia.",
+      "Reconhece o grupo como irm\xE3os de armas e compartilha sem reservas mapas militares atualizados, senhas de acampamento e informa\xE7\xF5es sobre o tr\xE1fico de armas que alimenta os rebeldes al\xE9m do limes.",
+      "Seu \xFAnico objetivo declarado \xE9 recuperar a \xE1guia desaparecida da companhia e levar os traidores diante da lei marcial antes da chegada do inverno."
+    ]
+  },
+  {
+    id: "livia-aurelia",
+    name: "L\xEDvia Aur\xE9lia",
+    role: "Procuradora Naval de \xD3stia",
+    image: "/src/assets/images/npc_livia_aurelia_1796082489020.jpg",
+    relationships: {
+      player1: "Amig\xE1vel",
+      player2: "Neutra",
+      player3: "Hostil"
+    },
+    description: [
+      "Respons\xE1vel pelos registros portu\xE1rios de gr\xE3os, ferro e tributos que abastecem a capital a partir do Mare Nostrum, L\xEDvia Aur\xE9lia conhece cada navio mercante que atraca entre \xD3stia e o Emporium fluvial.",
+      "Sua alian\xE7a com o grupo \xE9 estritamente transacional: liberou cavalos de posta e documentos navais apenas ap\xF3s garantir que qualquer carregamento confiscado passasse primeiro sob sua cust\xF3dia oficial.",
+      "Mant\xE9m espi\xF5es entre estivadores eg\xEDpcios e capit\xE3es da Hisp\xE2nia, preferindo resolver impasses com contratos selados ou press\xF5es comerciais em vez de l\xE2minas.",
+      "Embora admire a ousadia de alguns membros da party, desconfia profundamente de quem questiona sua autoridade nas docas e n\xE3o hesitar\xE1 em fechar os portos caso seus interesses sejam amea\xE7ados."
+    ]
+  },
+  {
+    id: "flavia-sulpicia",
+    name: "Fl\xE1via Sulp\xEDcia",
+    role: "\xC1ugure do Templo de Marte",
+    image: "/src/assets/images/npc_flavia_sulpicia_1796082489458.jpg",
+    relationships: {
+      player1: "Neutra",
+      player2: "Neutra",
+      player3: "Amig\xE1vel"
+    },
+    description: [
+      "Guardi\xE3 dos press\xE1gios sagrados junto \xE0s colunatas do Campo de Marte, Fl\xE1via Sulp\xEDcia dedica os dias \xE0 leitura das chamas dos braseiros, do voo das aves e dos antigos livros sibilinos mantidos sob chave sacerdotal.",
+      "Antes mesmo do mensageiro cair nos degraus do Senado, ela j\xE1 havia alertado os tribunos sobre tr\xEAs \xE1guias envoltas em n\xE9voa vermelha. Suas palavras costumam soar enigm\xE1ticas, pois evita apontar culpados sem antes confirmar a vontade dos deuses.",
+      "Entregou ao grupo uma tabuinha de cera com tr\xEAs nomes riscados e pode decifrar inscri\xE7\xF5es arcaicas encontradas no santu\xE1rio submerso ao norte da fronteira.",
+      "Permanece observadora distante dos conflitos pol\xEDticos, guiada apenas pelos press\xE1gios que anunciam se Roma sobreviver\xE1 \xE0 conspira\xE7\xE3o atual."
+    ]
+  },
+  {
+    id: "marco-sejano",
+    name: "Marco \xC9lio Sejano",
+    role: "Prefeito da Guarda Pretoriana",
+    image: "/src/assets/images/npc_marco_sejano_1796082490906.jpg",
+    relationships: {
+      player1: "Hostil",
+      player2: "Hostil",
+      player3: "Neutra"
+    },
+    description: [
+      "Comandante implac\xE1vel das coortes aquarteladas pr\xF3ximas ao Palatino, Marco \xC9lio Sejano enxerga qualquer investiga\xE7\xE3o independente dentro da cidade como afronta direta \xE0 autoridade da Guarda Pretoriana.",
+      "Desde que o grupo ocultou o cilindro de bronze da Nona Legi\xE3o na noite das Kalendas de Mar\xE7o, suas patrulhas passaram a vigiar as casas seguras pr\xF3ximas ao Teatro de Marcelo e interceptar mensageiros ligados ao senador Val\xE9rio.",
+      "Frio, met\xF3dico e cercado por informantes em todas as tavernas da Subura, Sejano busca provas de trai\xE7\xE3o contra seus rivais no Senado para consolidar poder absoluto sobre a guarda da capital.",
+      "Qualquer encontro aberto com ele exige cautela extrema: uma \xFAnica contradi\xE7\xE3o diante de seus oficiais pode resultar em pris\xE3o imediata por sedi\xE7\xE3o."
+    ]
+  },
+  {
+    id: "publio-crasso",
+    name: "P\xFAblio Lic\xEDnio Crasso",
+    role: "Tribuno da Fronteira do Reno",
+    image: "/src/assets/images/npc_publio_crasso_1796082491380.jpg",
+    relationships: {
+      player1: "Hostil",
+      player2: "Hostil",
+      player3: "Hostil"
+    },
+    description: [
+      "Herdeiro ambicioso de uma casa equestre endividada, P\xFAblio Lic\xEDnio Crasso abandonou seu posto oficial na G\xE1lia Cisalpina para conduzir desvios secretos de armas legion\xE1rias e rel\xEDquias antigas rumo ao norte.",
+      "Os livros-raz\xE3o apreendidos nos armaz\xE9ns do Emporium ligam diretamente sua assinatura aos carregamentos trocados por ouro n\xE3o cunhado e \xE0s ordens em cera negra que dividiram a guarni\xE7\xE3o do Castrum Nono.",
+      "Arrogante e cercado por mercen\xE1rios recrutados fora do Imp\xE9rio, Crasso considera o grupo o \xFAnico obst\xE1culo restante entre seus planos no santu\xE1rio antigo e um acordo clandestino com emiss\xE1rios orientais.",
+      "Ap\xF3s a perda do cofre com os pergaminhos originais na n\xE9voa do bosque, jurou eliminar todos os integrantes da party antes que seus nomes cheguem ao plen\xE1rio em Roma."
+    ]
+  }
+];
+function normalizeStance(value) {
+  const normalized = (value || "").trim().toLowerCase();
+  if (normalized === "amig\xE1vel" || normalized === "amigavel" || normalized === "aliado") {
+    return "Amig\xE1vel";
+  }
+  if (normalized === "hostil" || normalized === "inimigo") {
+    return "Hostil";
+  }
+  return "Neutra";
+}
+function stanceToScore(stance) {
+  if (stance === "Amig\xE1vel") return 1;
+  if (stance === "Hostil") return -1;
+  return 0;
+}
+function computePartyRelationship(relationships) {
+  const sum = stanceToScore(relationships.player1) + stanceToScore(relationships.player2) + stanceToScore(relationships.player3);
+  const average = sum / 3;
+  if (average >= 0.5) return "Amig\xE1vel";
+  if (average <= -0.5) return "Hostil";
+  return "Neutra";
+}
+function slugifyNpcId(name, index) {
+  const slug = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug || `npc-${index + 1}`;
+}
+function normalizeNpcEntries(entries) {
+  return entries.map((entry, index) => {
+    const name = entry.name?.trim() || `Personagem ${index + 1}`;
+    const id = entry.id?.trim() || slugifyNpcId(name, index);
+    const relationships = {
+      player1: normalizeStance(entry.relationships?.player1),
+      player2: normalizeStance(entry.relationships?.player2),
+      player3: normalizeStance(entry.relationships?.player3)
+    };
+    const descriptionList = Array.isArray(entry.description) ? entry.description : typeof entry.description === "string" ? entry.description.split(/\n+/) : [];
+    const description = descriptionList.map((p) => p.trim()).filter((p) => p.length > 0);
+    return {
+      id,
+      name,
+      role: entry.role?.trim() || "",
+      image: entry.image?.trim() || "",
+      relationships,
+      partyRelationship: computePartyRelationship(relationships),
+      description
+    };
+  });
+}
+
+// src/playerNotesData.ts
+var PLAYER_NOTE_CHARACTERS = [
+  {
+    id: "ulrich-baltazar",
+    name: "Ulrich Baltazar",
+    subtitle: "Caderno de Campanha"
+  },
+  {
+    id: "aurelia-pazzi",
+    name: "Aurelia Pazzi",
+    subtitle: "Caderno de Campanha"
+  }
+];
+
+// src/campaignStaticData.ts
+function resolveStaticAssetUrl(rawPath) {
+  const trimmed = typeof rawPath === "string" ? rawPath.trim() : "";
+  if (!trimmed) return "";
+  if (/^(https?:|data:|blob:|\.?\.\/)/i.test(trimmed)) {
+    return trimmed;
+  }
+  if (trimmed.startsWith("/")) {
+    return `.${trimmed}`;
+  }
+  return `./${trimmed}`;
+}
+export {
+  NPCS_LIST,
+  PLAYER_NOTE_CHARACTERS,
+  SESSION_DAYS,
+  normalizeNpcEntries,
+  normalizeSessionDays,
+  resolveStaticAssetUrl
+};
